@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Challenge Lab — Unlock Your Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ TOP NAV ══ -->
+  <nav class="topnav">
+    <div class="nav-brand">
+      <span class="brand-skull">🐧</span>
+      <div>
+        <div class="brand-name">LINUX<span>LAB</span></div>
+        <div class="brand-tagline">Progressive Challenge System</div>
+      </div>
+    </div>
+    <div class="nav-center" id="pathTabs">
+      <!-- Learning path tabs injected by JS -->
+    </div>
+    <div class="nav-right">
+      <div class="xp-wrap">
+        <div class="xp-icon">⚡</div>
+        <div>
+          <div class="xp-num" id="totalXP">0</div>
+          <div class="xp-label">XP</div>
+        </div>
+      </div>
+      <div class="rank-wrap" id="rankWrap">
+        <div class="rank-icon" id="rankIcon">🥚</div>
+        <div class="rank-name" id="rankName">Newbie</div>
+      </div>
+      <button class="reset-btn" id="resetBtn" title="Reset progress">↺</button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <header class="hero" id="heroSection">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">CHALLENGE LAB</div>
+      <h1 class="hero-title">Master Linux<br/><span>Command by Command</span></h1>
+      <p class="hero-sub">Complete challenges in order. Each command you master unlocks the next. Build real skills through progressive practice — no skipping.</p>
+      <div class="hero-progress-wrap">
+        <div class="hero-stats">
+          <div class="hst"><span id="completedCount">0</span><small>Completed</small></div>
+          <div class="hst-div"></div>
+          <div class="hst"><span id="totalCount">0</span><small>Total</small></div>
+          <div class="hst-div"></div>
+          <div class="hst"><span id="streakCount">0</span><small>Streak 🔥</small></div>
+        </div>
+        <div class="hero-bar-outer">
+          <div class="hero-bar-fill" id="heroBarFill" style="width:0%"></div>
+          <div class="hero-bar-text" id="heroBarText">0%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main-layout">
+
+    <!-- Left: Challenge Path -->
+    <div class="path-column" id="pathColumn">
+      <!-- Challenge cards injected by JS -->
+    </div>
+
+    <!-- Right: Active Challenge Panel -->
+    <aside class="challenge-panel" id="challengePanel">
+      <div class="panel-empty" id="panelEmpty">
+        <div class="panel-empty-icon">🎯</div>
+        <div class="panel-empty-title">Select a Challenge</div>
+        <div class="panel-empty-sub">Click any unlocked challenge card on the left to start practicing.</div>
+      </div>
+      <div class="panel-active" id="panelActive" style="display:none">
+        <!-- Active challenge content injected by JS -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ══ UNLOCK ANIMATION ══ -->
+  <div class="unlock-overlay" id="unlockOverlay" style="display:none">
+    <div class="unlock-box">
+      <div class="unlock-burst" id="unlockBurst"></div>
+      <div class="unlock-icon" id="unlockIcon"></div>
+      <div class="unlock-title">UNLOCKED!</div>
+      <div class="unlock-name" id="unlockName"></div>
+      <div class="unlock-xp" id="unlockXP"></div>
+      <button class="unlock-btn" onclick="closeUnlock()">CONTINUE →</button>
+    </div>
+  </div>
+
+  <!-- ══ TOAST ══ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
