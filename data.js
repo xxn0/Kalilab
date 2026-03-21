@@ -1,7 +1,5 @@
-// ══════════════════════════════════════════════════════════════════════
-//  data.js  — Challenge Lab: Progressive Unlock System
-//  Each challenge has an id and unlocks[] — the ids it unlocks on complete
-// ══════════════════════════════════════════════════════════════════════
+// data.js — Linux Challenge Lab (by xxn0)
+// Progressive unlock: complete one challenge → unlock the next
 
 const PATHS = [
   { id: 'basics',     label: '🐣 Basics',      color: '#05f58c' },
@@ -15,1661 +13,751 @@ const PATHS = [
 ];
 
 const CHAPTERS = [
-  // ══════════════════════════════════════════════
+
   {
-    id: 'ch-basics',
-    path: 'basics',
-    num: 'CH 01',
-    title: 'Getting Started',
+    id: 'ch-basics', path: 'basics', num: 'CH 01', title: 'Getting Started',
     challenges: [
       {
-        id: 'c001',
-        name: 'Your First Terminal',
-        icon: '💻',
-        diff: 'easy',
-        xp: 50,
+        id: 'c001', name: 'Your First Terminal', icon: '💻', diff: 'easy', xp: 50,
         unlocks: ['c002'],
         desc: 'Learn the very first commands every Linux user needs.',
         tasks: [
-          {
-            q: 'What command prints your current username?',
-            hint: 'A simple single word — "who am I?"',
-            context: `$ _______
-john`,
-            answer: 'whoami',
-            alts: [],
-          },
-          {
-            q: 'What command shows the current date and time?',
-            hint: 'Think of the most obvious word for this.',
-            context: `$ ____
-Fri Mar 20 14:32:01 UTC 2026`,
-            answer: 'date',
-            alts: [],
-          },
-          {
-            q: 'What command shows how long the system has been running?',
-            hint: 'How long has the system been "up"?',
-            context: `$ ______
-14:32:01 up 3 days, 2:14, 1 user, load average: 0.01`,
-            answer: 'uptime',
-            alts: [],
-          },
-          {
-            q: 'What command clears the terminal screen?',
-            hint: 'You want a clean / clear screen.',
-            context: `# Screen becomes empty after this command`,
-            answer: 'clear',
-            alts: ['reset'],
-          },
+          { q: 'Which command shows the current logged-in user?', hint: 'Who am I?', context: 'john@kali:~$ _______\njohn', answer: 'whoami', alts: [] },
+          { q: 'Which command displays the current system date and time?', hint: 'Obvious one.', context: 'john@kali:~$ ____\nFri Mar 20 14:32:01 IST 2026', answer: 'date', alts: [] },
+          { q: 'Which command shows how long the system has been running?', hint: 'System is "up".', context: 'john@kali:~$ ______\n14:32:01 up 2 days, 3:21', answer: 'uptime', alts: [] },
+          { q: 'Which flag makes uptime output human-readable?', hint: 'Pretty format.', context: 'john@kali:~$ uptime ____\nup 2 days, 3 hours', answer: '-p', alts: [] },
+          { q: 'Which command clears the terminal screen?', hint: 'Clean screen.', context: 'john@kali:~$ ______\n# screen cleared', answer: 'clear', alts: ['reset'] },
+          { q: 'Which command shows the system hostname?', hint: 'Machine name.', context: 'john@kali:~$ ______\nkali', answer: 'hostname', alts: [] },
+          { q: 'Which command displays previously executed commands?', hint: 'Past commands.', context: 'john@kali:~$ ______\n482 ls\n483 cd /var/log', answer: 'history', alts: [] },
+          { q: 'Which command prints text to the terminal?', hint: 'Used everywhere.', context: 'john@kali:~$ ____ "Hello"\nHello', answer: 'echo', alts: [] },
+          { q: 'Which command shows detailed system/kernel information?', hint: 'Use -a flag.', context: 'john@kali:~$ ____ -a\nLinux kali 5.15.0 x86_64', answer: 'uname', alts: [] },
+          { q: 'Which command opens the manual page for ls?', hint: 'Docs.', context: 'john@kali:~$ ____ ls\nLS(1) User Commands', answer: 'man', alts: [] },
+          { q: 'Which command lists files in the current directory?', hint: 'Two letters.', context: 'john@kali:~$ ____\nDesktop Documents Downloads', answer: 'ls', alts: [] },
+          { q: 'Which command prints the current directory path?', hint: 'PWD.', context: 'john@kali:~$ ____\n/home/john', answer: 'pwd', alts: [] },
+          { q: 'Which shortcut re-runs the last executed command?', hint: 'Two exclamation marks.', context: 'john@kali:~$ ____\n# previous command executed', answer: '!!', alts: [] },
+          { q: 'Which command shows currently logged-in users?', hint: 'Who is logged in.', context: 'john@kali:~$ ____\njohn pts/0', answer: 'who', alts: [] },
+          { q: 'Which command exits the terminal session?', hint: 'Leave shell.', context: 'john@kali:~$ ____\nlogout', answer: 'exit', alts: ['logout'] },
         ]
       },
       {
-        id: 'c002',
-        name: 'Kernel & Help',
-        icon: '🔧',
-        diff: 'easy',
-        xp: 60,
+        id: 'c002', name: 'Kernel & Help', icon: '🔧', diff: 'easy', xp: 60,
         unlocks: ['c003'],
-        desc: 'Get system info and learn how to get help on any command.',
+        desc: 'System info and help commands.',
         tasks: [
-          {
-            q: 'What flag does uname need to show ALL system info?',
-            hint: 'A single letter — the "all" flag.',
-            context: `$ uname ___
-Linux kali 5.15.0 #1 SMP x86_64 GNU/Linux`,
-            answer: 'uname -a',
-            alts: ['-a'],
-          },
-          {
-            q: 'What command searches manual pages by keyword?',
-            hint: 'It is "appropriate" for finding relevant commands.',
-            context: `$ _______ network
-ip (8)               - show / manipulate routing, network...
-ifconfig (8)         - configure a network interface`,
-            answer: 'apropos',
-            alts: ['man -k'],
-          },
-          {
-            q: 'What flag shows quick usage help for any command?',
-            hint: 'Two dashes then the word "help".',
-            context: `$ ls ______
-Usage: ls [OPTION]... [FILE]...
-  -a  do not ignore entries starting with .`,
-            answer: '--help',
-            alts: ['-h'],
-          },
-          {
-            q: 'What command opens the full manual page for ls?',
-            hint: 'The "manual" command.',
-            context: `$ ___ ls
-LS(1)              User Commands             LS(1)
-NAME
-       ls - list directory contents`,
-            answer: 'man ls',
-            alts: ['man'],
-          },
+          { q: 'Show hardware info', hint: 'Hardware list', context: 'john@kali:~$ ______\nCPU: Intel i7', answer: 'lshw', alts: [] },
+          { q: 'Show PCI devices', hint: 'GPU/NIC', context: 'john@kali:~$ ______\n00:00.0 Host bridge: Intel', answer: 'lspci', alts: [] },
+          { q: 'Show USB devices', hint: 'USB list', context: 'john@kali:~$ ______\nBus 001 Device 002: USB Keyboard', answer: 'lsusb', alts: [] },
+          { q: 'Read kernel logs file', hint: 'cat file', context: 'john@kali:~$ ______ /var/log/dmesg\n[0.000000] Linux version...', answer: 'cat', alts: [] },
+          { q: 'System logs tool', hint: 'Journal logs', context: 'john@kali:~$ ______\n-- Logs begin --', answer: 'journalctl', alts: [] },
+          { q: 'Show last N journal logs (flag)', hint: 'Number flag', context: 'john@kali:~$ journalctl ___ 10\nMar 20 log entry...', answer: '-n', alts: [] },
+          { q: 'Follow logs live (flag)', hint: 'Like tail', context: 'john@kali:~$ journalctl ___\n(new logs streaming...)', answer: '-f', alts: [] },
+          { q: 'Logs for specific service (flag)', hint: 'Unit flag', context: 'john@kali:~$ journalctl ___ ssh\nssh.service logs...', answer: '-u', alts: [] },
+          { q: 'Short logged users', hint: 'Alternative to who', context: 'john@kali:~$ ______\njohn pts/0', answer: 'users', alts: [] },
+          { q: 'Failed login attempts', hint: 'Bad logins', context: 'john@kali:~$ ______\nroot pts/0 192.168.1.5', answer: 'lastb', alts: [] },
+          { q: 'Show terminal name', hint: 'TTY', context: 'john@kali:~$ ______\n/dev/pts/0', answer: 'tty', alts: [] },
+          { q: 'Show load average file path', hint: 'proc file', context: 'john@kali:~$ cat ______\n0.00 0.01 0.05', answer: '/proc/loadavg', alts: [] },
+          { q: 'Show mounted filesystems', hint: 'Mount info', context: 'john@kali:~$ ______\n/dev/sda1 on / type ext4', answer: 'mount', alts: [] },
+          { q: 'Disk usage command', hint: 'du -h', context: 'john@kali:~$ ______ -h\n1.2G /home', answer: 'du', alts: [] },
+          { q: 'System summary info', hint: 'Hostname info', context: 'john@kali:~$ ______\nOperating System: Kali Linux', answer: 'hostnamectl', alts: [] },
         ]
       },
       {
-        id: 'c003',
-        name: 'Command History',
-        icon: '📋',
-        diff: 'easy',
-        xp: 60,
-        unlocks: ['c004', 'c101'],
-        desc: 'Navigate and reuse your command history like a pro.',
+        id: 'c003', name: 'Command History', icon: '📋', diff: 'easy', xp: 60,
+        unlocks: ['c004'],
+        desc: 'Master command history usage.',
         tasks: [
-          {
-            q: 'What command shows your full command history?',
-            hint: 'Past commands are your "history".',
-            context: `$ _______
-  482  ls -la
-  483  cd /var/log
-  484  cat auth.log`,
-            answer: 'history',
-            alts: [],
-          },
-          {
-            q: 'What shortcut re-runs the very last command?',
-            hint: 'Two exclamation marks.',
-            context: `$ !!
-# Runs your previous command again`,
-            answer: '!!',
-            alts: [],
-          },
-          {
-            q: 'What keyboard shortcut reverse-searches your history?',
-            hint: 'Ctrl + the letter R.',
-            context: `(reverse-i-search)\`ssh\': ssh user@server`,
-            answer: 'Ctrl+R',
-            alts: ['ctrl+r', 'ctrl r'],
-          },
+          { q: 'Show full history', hint: 'Past commands', context: 'john@kali:~$ _______\n482 ls\n483 cd /var/log', answer: 'history', alts: [] },
+          { q: 'Run last command shortcut', hint: '!!', context: 'john@kali:~$ ____\n# previous command executed', answer: '!!', alts: [] },
+          { q: 'Reverse search history shortcut', hint: 'Ctrl key', context: '(reverse-i-search)`ssh`: ssh user@server', answer: 'Ctrl+R', alts: ['ctrl+r'] },
+          { q: 'Run command number 10 from history', hint: 'History index', context: 'john@kali:~$ ____\n# executes command 10', answer: '!10', alts: [] },
+          { q: 'Run last command starting with ls', hint: 'Command recall', context: 'john@kali:~$ ____\n# runs last ls command', answer: '!ls', alts: [] },
+          { q: 'Clear all history', hint: 'history -c', context: 'john@kali:~$ ______\n# history cleared', answer: 'history -c', alts: ['-c'] },
+          { q: 'Show last 5 history entries', hint: 'Pipe to tail', context: 'john@kali:~$ history | ____ -5\n480 pwd', answer: 'tail', alts: [] },
+          { q: 'Save history to file', hint: 'Redirect', context: 'john@kali:~$ history ____ file.txt\n# history saved', answer: '>', alts: [] },
+          { q: 'Search history with grep', hint: 'Filter', context: 'john@kali:~$ history | ____ ssh\n490 ssh user@host', answer: 'grep', alts: [] },
+          { q: 'Env var to ignore duplicate commands', hint: 'HISTCONTROL', context: 'john@kali:~$ export HISTCONTROL=____\n# duplicates ignored', answer: 'ignoredups', alts: [] },
+          { q: 'Env var to set history size', hint: 'Variable name', context: 'john@kali:~$ export ______=1000', answer: 'HISTSIZE', alts: [] },
+          { q: 'Write history to file (flag)', hint: 'Write', context: 'john@kali:~$ history ___', answer: '-w', alts: ['history -w'] },
+          { q: 'Read history from file (flag)', hint: 'Read', context: 'john@kali:~$ history ___', answer: '-r', alts: [] },
+          { q: 'Delete specific history entry (flag)', hint: 'Delete flag', context: 'john@kali:~$ history ___ 100', answer: '-d', alts: [] },
+          { q: 'Run last command with sudo', hint: 'Combine sudo and !!', context: 'john@kali:~$ ____ !!\n# re-runs as root', answer: 'sudo !!', alts: [] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-nav',
-    path: 'files',
-    num: 'CH 02',
-    title: 'File Navigation',
+    id: 'ch-nav', path: 'files', num: 'CH 02', title: 'File Navigation',
     challenges: [
       {
-        id: 'c004',
-        name: 'Where Am I?',
-        icon: '📍',
-        diff: 'easy',
-        xp: 70,
+        id: 'c004', name: 'Where Am I?', icon: '📍', diff: 'easy', xp: 70,
         unlocks: ['c005'],
         desc: 'Navigate the Linux filesystem with confidence.',
         tasks: [
-          {
-            q: 'What command prints your current working directory?',
-            hint: '"Print Working Directory".',
-            context: `$ ___
-/home/alice/documents`,
-            answer: 'pwd',
-            alts: [],
-          },
-          {
-            q: 'What command lists directory contents?',
-            hint: 'Two letters — "list".',
-            context: `$ __
-Desktop  Documents  Downloads  Music`,
-            answer: 'ls',
-            alts: [],
-          },
-          {
-            q: 'What flag makes ls show hidden files AND full details?',
-            hint: '-l for long, -a for all. Combine them.',
-            context: `$ ls ___
-total 32
-drwxr-xr-x 2 alice alice 4096 .
-drwxr-xr-x 8 alice alice 4096 ..
--rw-r--r-- 1 alice alice  220 .bash_history`,
-            answer: 'ls -la',
-            alts: ['ls -al', '-la', '-al'],
-          },
-          {
-            q: 'How do you go up one directory level?',
-            hint: 'Two dots mean "parent directory".',
-            context: `$ cd __
-# Goes up one level`,
-            answer: 'cd ..',
-            alts: ['..'],
-          },
-          {
-            q: 'How do you go to your home directory?',
-            hint: 'The tilde ~ means home. Or just cd with no args.',
-            context: `$ cd ~
-# or simply
-$ cd`,
-            answer: 'cd ~',
-            alts: ['cd', '~'],
-          },
+          { q: 'Print current working directory', hint: 'PWD', context: 'john@kali:~/docs$ ___\n/home/john/docs', answer: 'pwd', alts: [] },
+          { q: 'List directory contents', hint: '2 letters', context: 'john@kali:~/docs$ __\nfile1.txt notes.md', answer: 'ls', alts: [] },
+          { q: 'List all files including hidden', hint: '-a flag', context: 'john@kali:~/docs$ ls ___\n. .. .hidden file1.txt', answer: '-a', alts: [] },
+          { q: 'List in long format', hint: '-l flag', context: 'john@kali:~/docs$ ls ___\n-rw-r--r-- 1 john john 123 file1.txt', answer: '-l', alts: [] },
+          { q: 'Combine long + hidden listing flags', hint: 'combine -l and -a', context: 'john@kali:~/docs$ ls ___\ndrwxr-xr-x .\n-rw-r--r-- .hidden', answer: '-la', alts: ['-al'] },
+          { q: 'Go to parent directory', hint: 'Two dots', context: 'john@kali:~/docs$ cd __\njohn@kali:~$', answer: '..', alts: ['cd ..'] },
+          { q: 'Go to home directory', hint: 'tilde', context: 'john@kali:/var/log$ cd ___\njohn@kali:~$', answer: '~', alts: ['cd', 'cd ~'] },
+          { q: 'Go to root directory', hint: '/', context: 'john@kali:~$ cd ___\njohn@kali:/$', answer: '/', alts: [] },
+          { q: 'Change directory to /etc', hint: 'absolute path', context: 'john@kali:~$ cd ___\njohn@kali:/etc$', answer: '/etc', alts: [] },
+          { q: 'Return to previous directory', hint: 'dash', context: 'john@kali:/etc$ cd ___\njohn@kali:~$', answer: '-', alts: ['cd -'] },
+          { q: 'List files with human readable sizes', hint: '-h flag', context: 'john@kali:~/docs$ ls -l ___\n1.2K file1.txt', answer: '-h', alts: [] },
+          { q: 'List files sorted by time', hint: '-t flag', context: 'john@kali:~/docs$ ls ___\nlatest.txt old.txt', answer: '-t', alts: [] },
+          { q: 'List files in reverse order', hint: '-r flag', context: 'john@kali:~/docs$ ls ___\nz.txt a.txt', answer: '-r', alts: [] },
+          { q: 'Show inode numbers', hint: '-i flag', context: 'john@kali:~/docs$ ls ___\n12345 file1.txt', answer: '-i', alts: [] },
+          { q: 'Display directory tree structure', hint: 'tree command', context: 'john@kali:~$ ____\n.\n├── docs\n└── scripts', answer: 'tree', alts: [] },
         ]
       },
       {
-        id: 'c005',
-        name: 'The Directory Tree',
-        icon: '🌳',
-        diff: 'easy',
-        xp: 80,
+        id: 'c005', name: 'The Directory Tree', icon: '🌳', diff: 'easy', xp: 80,
         unlocks: ['c006'],
         desc: 'Learn the Linux Filesystem Hierarchy Standard (FHS).',
         tasks: [
-          {
-            q: 'What directory contains system configuration files?',
-            hint: 'Three letters. Configuration files "et cetera".',
-            context: `/______/ contains nginx.conf, ssh/sshd_config, fstab...`,
-            answer: '/etc',
-            alts: ['etc'],
-          },
-          {
-            q: 'What directory are user home folders stored in?',
-            hint: 'Not /root — the general one for regular users.',
-            context: `/______/alice
-/______/bob
-/______/charlie`,
-            answer: '/home',
-            alts: ['home'],
-          },
-          {
-            q: 'Where are logs stored on Linux?',
-            hint: '/var contains variable data. Logs are under it.',
-            context: `$ ls /var/___/
-auth.log  syslog  kern.log  dpkg.log`,
-            answer: '/var/log',
-            alts: ['var/log'],
-          },
-          {
-            q: 'What directory contains temporary files cleared on reboot?',
-            hint: 'Three letters — temporary.',
-            context: `$ ls /___/
-tmpXYZ123  session_abc  .X11-unix`,
-            answer: '/tmp',
-            alts: ['tmp'],
-          },
-          {
-            q: 'What command shows a visual tree of the directory structure?',
-            hint: 'The command is named after what it shows.',
-            context: `$ ____
-.
-├── etc
-│   └── nginx
-└── home
-    └── alice`,
-            answer: 'tree',
-            alts: [],
-          },
+          { q: 'Directory for config files', hint: 'et cetera', context: 'john@kali:/$ ls /______\nnginx ssh passwd', answer: '/etc', alts: ['etc'] },
+          { q: 'User home directories location', hint: 'not root', context: 'john@kali:/$ ls /______\nalice bob john', answer: '/home', alts: ['home'] },
+          { q: 'Logs directory path', hint: 'under var', context: 'john@kali:/$ ls /var/___\nauth.log syslog kern.log', answer: 'log', alts: ['/var/log'] },
+          { q: 'Temporary files directory', hint: '3 letters', context: 'john@kali:/$ ls /___\ntmpXYZ session_abc', answer: 'tmp', alts: ['/tmp'] },
+          { q: 'Superuser home directory', hint: 'root user home', context: 'john@kali:/$ ls /____\nroot files here', answer: '/root', alts: ['root'] },
+          { q: 'System binaries location', hint: 'essential binaries', context: 'john@kali:/$ ls /___\nls cp mv bash', answer: 'bin', alts: ['/bin'] },
+          { q: 'User binaries location', hint: 'inside /usr', context: 'john@kali:/$ ls /usr/___\npython gcc vim', answer: 'bin', alts: ['/usr/bin'] },
+          { q: 'System libraries location', hint: 'lib', context: 'john@kali:/$ ls /___\nlibc.so libm.so', answer: 'lib', alts: ['/lib'] },
+          { q: 'Variable data directory', hint: 'logs, cache', context: 'john@kali:/$ ls /___\nlog cache spool', answer: 'var', alts: ['/var'] },
+          { q: 'Boot files location', hint: 'kernel files', context: 'john@kali:/$ ls /____\nvmlinuz initrd.img', answer: '/boot', alts: ['boot'] },
+          { q: 'Auto-mounted removable media', hint: 'media mount', context: 'john@kali:/$ ls /_____\nusb0 cdrom', answer: '/media', alts: ['media'] },
+          { q: 'Optional software directory', hint: 'optional', context: 'john@kali:/$ ls /___\ngoogle oracle', answer: 'opt', alts: ['/opt'] },
+          { q: 'Device files location', hint: 'disks and terminals', context: 'john@kali:/$ ls /___\nsda tty0 null', answer: 'dev', alts: ['/dev'] },
+          { q: 'Show current filesystem disk usage', hint: 'disk free', context: 'john@kali:~$ ____ -h\nFilesystem Size Used Avail', answer: 'df', alts: [] },
+          { q: 'Virtual filesystem with process/kernel info', hint: '/proc', context: 'john@kali:/$ ls /____\ncpuinfo meminfo 1234', answer: 'proc', alts: ['/proc'] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-files',
-    path: 'files',
-    num: 'CH 03',
-    title: 'File Operations',
+    id: 'ch-files', path: 'files', num: 'CH 03', title: 'File Operations',
     challenges: [
       {
-        id: 'c006',
-        name: 'Create & Delete',
-        icon: '✏️',
-        diff: 'easy',
-        xp: 80,
+        id: 'c006', name: 'Create & Delete', icon: '✏️', diff: 'easy', xp: 80,
         unlocks: ['c007'],
         desc: 'Create, copy, move and delete files and directories.',
         tasks: [
-          {
-            q: 'What command creates an empty file?',
-            hint: 'Like a gentle "touch" on the file.',
-            context: `$ _____ notes.txt
-$ ls
-notes.txt`,
-            answer: 'touch',
-            alts: ['touch notes.txt'],
-          },
-          {
-            q: 'What command creates a new directory?',
-            hint: '"Make Directory".',
-            context: `$ _____ projects
-$ ls -la
-drwxr-xr-x 2 user user 4096 projects`,
-            answer: 'mkdir',
-            alts: ['mkdir projects'],
-          },
-          {
-            q: 'What flag lets mkdir create nested directories like a/b/c in one go?',
-            hint: 'Think "parent" directories.',
-            context: `$ mkdir ___ a/b/c/d
-# Creates all missing parent dirs`,
-            answer: '-p',
-            alts: ['mkdir -p'],
-          },
-          {
-            q: 'What command copies a file?',
-            hint: '"Copy" — just the two-letter abbreviation.',
-            context: `$ __ file.txt backup.txt`,
-            answer: 'cp',
-            alts: [],
-          },
-          {
-            q: 'What command moves OR renames a file?',
-            hint: '"Move" — two letters.',
-            context: `$ __ old.txt new.txt   # rename
-$ __ file.txt /tmp/    # move`,
-            answer: 'mv',
-            alts: [],
-          },
-          {
-            q: 'What command deletes a file?',
-            hint: '"Remove" — two letters.',
-            context: `$ __ unwanted.txt`,
-            answer: 'rm',
-            alts: [],
-          },
-          {
-            q: 'What flags force-delete a directory and all its contents?',
-            hint: '-r recursive, -f force. Both together.',
-            context: `$ rm ___ olddir/
-# ⚠ WARNING: no recovery!`,
-            answer: '-rf',
-            alts: ['rm -rf', '-fr'],
-          },
+          { q: 'Create empty file', hint: 'touch', context: 'john@kali:~/docs$ _____ file.txt\n# file created', answer: 'touch', alts: [] },
+          { q: 'Create directory', hint: 'make dir', context: 'john@kali:~/docs$ _____ test\n# directory created', answer: 'mkdir', alts: [] },
+          { q: 'Create nested directories (flag)', hint: 'parent flag', context: 'john@kali:~/docs$ mkdir ___ a/b/c', answer: '-p', alts: [] },
+          { q: 'Copy file', hint: 'cp', context: 'john@kali:~/docs$ __ file1.txt file2.txt', answer: 'cp', alts: [] },
+          { q: 'Move or rename file', hint: 'mv', context: 'john@kali:~/docs$ __ old.txt new.txt', answer: 'mv', alts: [] },
+          { q: 'Delete file', hint: 'remove', context: 'john@kali:~/docs$ __ file.txt', answer: 'rm', alts: [] },
+          { q: 'Recursive delete flag', hint: '-r', context: 'john@kali:~/docs$ rm ___ dir/', answer: '-r', alts: [] },
+          { q: 'Force delete flag', hint: '-f', context: 'john@kali:~/docs$ rm ___ file.txt', answer: '-f', alts: [] },
+          { q: 'Force recursive delete flags', hint: 'combine flags', context: 'john@kali:~/docs$ rm ___ dir/', answer: '-rf', alts: ['-fr'] },
+          { q: 'Copy directory recursively (flag)', hint: '-r', context: 'john@kali:~/docs$ cp ___ dir1 dir2', answer: '-r', alts: [] },
+          { q: 'Prompt before overwrite (flag)', hint: '-i', context: 'john@kali:~/docs$ cp ___ file1.txt file2.txt\ncp: overwrite?', answer: '-i', alts: [] },
+          { q: 'Verbose output for copy (flag)', hint: '-v', context: "john@kali:~/docs$ cp ___ file1.txt file2.txt\n'file1.txt' -> 'file2.txt'", answer: '-v', alts: [] },
+          { q: 'Remove empty directory', hint: 'remove dir', context: 'john@kali:~/docs$ _____ emptydir', answer: 'rmdir', alts: [] },
+          { q: 'Move file to /tmp', hint: 'mv with path', context: 'john@kali:~/docs$ mv file.txt ___\n# moved to /tmp', answer: '/tmp', alts: [] },
+          { q: 'Create symbolic link (flag)', hint: 'ln -s', context: 'john@kali:~$ ln ___ /etc/nginx ~/nginx-conf', answer: '-s', alts: [] },
         ]
       },
       {
-        id: 'c007',
-        name: 'Finding Files',
-        icon: '🔍',
-        diff: 'easy',
-        xp: 90,
+        id: 'c007', name: 'Finding Files', icon: '🔍', diff: 'easy', xp: 90,
         unlocks: ['c008'],
-        desc: 'Master the find command and locate files anywhere.',
+        desc: 'Master file searching.',
         tasks: [
-          {
-            q: 'What command finds files by name on the filesystem?',
-            hint: 'Four letters — to "find" something.',
-            context: `$ ____ / -name "flag.txt"
-/var/www/.flag.txt`,
-            answer: 'find',
-            alts: [],
-          },
-          {
-            q: 'What flag does find use to match by name?',
-            hint: 'N for Name.',
-            context: `$ find . ______ "*.log"
-./access.log
-./error.log`,
-            answer: '-name',
-            alts: [],
-          },
-          {
-            q: 'What find flag makes the name search case-insensitive?',
-            hint: 'Like -name but with an "i" in front.',
-            context: `$ find . ______ "*.TXT"
-# Matches .txt AND .TXT AND .Txt`,
-            answer: '-iname',
-            alts: [],
-          },
-          {
-            q: 'What find flag finds only files (not directories)?',
-            hint: '-type and then the letter for file.',
-            context: `$ find . -type _
-# Returns only regular files`,
-            answer: '-type f',
-            alts: ['f'],
-          },
-          {
-            q: 'What command finds files larger than 10MB using find?',
-            hint: '-size then +10M',
-            context: `$ find . ________ +10M
-./bigfile.iso
-./database.sql`,
-            answer: '-size +10M',
-            alts: ['-size'],
-          },
+          { q: 'Find files command', hint: 'find', context: 'john@kali:~$ ____ / -name file.txt\n/path/to/file.txt', answer: 'find', alts: [] },
+          { q: 'Match by name (flag)', hint: '-name', context: 'john@kali:~$ find . ______ file.txt', answer: '-name', alts: [] },
+          { q: 'Case insensitive name search (flag)', hint: '-iname', context: 'john@kali:~$ find . ______ FILE.txt', answer: '-iname', alts: [] },
+          { q: 'Find only files (flag)', hint: '-type f', context: 'john@kali:~$ find . ___\n./file.txt', answer: '-type f', alts: [] },
+          { q: 'Find only directories (flag)', hint: '-type d', context: 'john@kali:~$ find . ___\n./docs', answer: '-type d', alts: [] },
+          { q: 'Find by size greater than 10MB', hint: '+10M', context: 'john@kali:~$ find . ______\n./bigfile.iso', answer: '-size +10M', alts: [] },
+          { q: 'Find by size less than 1KB', hint: '-1k', context: 'john@kali:~$ find . ______\n./small.txt', answer: '-size -1k', alts: [] },
+          { q: 'Find files modified in last 7 days', hint: '-mtime', context: 'john@kali:~$ find . ______\n./recent.log', answer: '-mtime -7', alts: [] },
+          { q: 'Execute command on each found file', hint: '-exec', context: 'john@kali:~$ find . ______ rm {} \\;', answer: '-exec', alts: [] },
+          { q: 'Search in current directory symbol', hint: '.', context: 'john@kali:~$ find ___ -name file.txt', answer: '.', alts: [] },
+          { q: 'Search entire system symbol', hint: '/', context: 'john@kali:~$ find ___ -name passwd', answer: '/', alts: [] },
+          { q: 'Fast locate command', hint: 'database search', context: 'john@kali:~$ ______ file.txt\n/home/john/file.txt', answer: 'locate', alts: [] },
+          { q: 'Update locate database', hint: 'update db', context: 'john@kali:~$ ______\n# database updated', answer: 'updatedb', alts: [] },
+          { q: 'Suppress permission errors redirect', hint: '2>/dev/null', context: 'john@kali:~$ find / -name file ___ /dev/null', answer: '2>/dev/null', alts: ['2>'] },
+          { q: 'Find SUID binaries (perm flag)', hint: '-perm -4000', context: 'john@kali:~$ find / ________ 2>/dev/null\n/usr/bin/passwd', answer: '-perm -4000', alts: [] },
         ]
       },
       {
-        id: 'c008',
-        name: 'Read & Search Files',
-        icon: '📖',
-        diff: 'easy',
-        xp: 90,
-        unlocks: ['c009', 'c201'],
-        desc: 'View file contents and search patterns with grep.',
+        id: 'c008', name: 'Read & Search Files', icon: '📖', diff: 'easy', xp: 90,
+        unlocks: ['c009'],
+        desc: 'View and search file content.',
         tasks: [
-          {
-            q: 'What command prints the entire contents of a file?',
-            hint: 'Con"cat"enate — short form.',
-            context: `$ ___ /etc/hostname
-kali`,
-            answer: 'cat',
-            alts: [],
-          },
-          {
-            q: 'What command shows only the last 10 lines of a file?',
-            hint: 'The opposite of head.',
-            context: `$ ____ /var/log/syslog
-Mar 20 14:32:01 kali systemd[1]: Started...`,
-            answer: 'tail',
-            alts: [],
-          },
-          {
-            q: 'What flag makes tail follow a log file in real-time?',
-            hint: 'F for Follow.',
-            context: `$ tail __ /var/log/auth.log
-# New lines appear as they are written`,
-            answer: '-f',
-            alts: ['tail -f'],
-          },
-          {
-            q: 'What command searches for a pattern inside files?',
-            hint: '"Global Regular Expression Print".',
-            context: `$ ____ "error" /var/log/syslog
-Mar 20 14:00:01 kali kernel: error loading module`,
-            answer: 'grep',
-            alts: [],
-          },
-          {
-            q: 'What grep flag makes the search case-insensitive?',
-            hint: 'I for Insensitive.',
-            context: `$ grep __ "error" log.txt
-# Matches ERROR, error, Error`,
-            answer: '-i',
-            alts: ['grep -i'],
-          },
-          {
-            q: 'What grep flag searches recursively through all subdirectories?',
-            hint: 'R for Recursive.',
-            context: `$ grep __ "TODO" ./src/
-./src/main.c:42:// TODO: fix this`,
-            answer: '-r',
-            alts: ['grep -r'],
-          },
+          { q: 'Print file content', hint: 'cat', context: 'john@kali:~/logs$ ___ file.txt\nlog line 1', answer: 'cat', alts: [] },
+          { q: 'View file page by page', hint: 'less', context: 'john@kali:~/logs$ ____ file.txt\n(press q to exit)', answer: 'less', alts: [] },
+          { q: 'Show first 10 lines', hint: 'head', context: 'john@kali:~/logs$ ____ file.txt\nfirst lines...', answer: 'head', alts: [] },
+          { q: 'Show last 10 lines', hint: 'tail', context: 'john@kali:~/logs$ ____ file.txt\nlast lines...', answer: 'tail', alts: [] },
+          { q: 'Follow file live (flag)', hint: '-f', context: 'john@kali:~/logs$ tail __ file.txt\n(new logs streaming...)', answer: '-f', alts: [] },
+          { q: 'Search text in file', hint: 'grep', context: 'john@kali:~/logs$ ____ error file.txt\nerror found', answer: 'grep', alts: [] },
+          { q: 'Case insensitive grep (flag)', hint: '-i', context: 'john@kali:~/logs$ grep __ ERROR file.txt\nerror found', answer: '-i', alts: [] },
+          { q: 'Recursive grep (flag)', hint: '-r', context: 'john@kali:~/logs$ grep __ error ./\n./app.log:error', answer: '-r', alts: [] },
+          { q: 'Show line numbers in grep (flag)', hint: '-n', context: 'john@kali:~/logs$ grep __ error file.txt\n12:error occurred', answer: '-n', alts: [] },
+          { q: 'Invert match in grep (flag)', hint: '-v', context: 'john@kali:~/logs$ grep __ error file.txt\n(no error lines)', answer: '-v', alts: [] },
+          { q: 'Count matches in grep (flag)', hint: '-c', context: 'john@kali:~/logs$ grep __ error file.txt\n5', answer: '-c', alts: [] },
+          { q: 'Exact word match in grep (flag)', hint: '-w', context: 'john@kali:~/logs$ grep __ error file.txt\nerror', answer: '-w', alts: [] },
+          { q: 'Redirect output to file', hint: '>', context: 'john@kali:~/logs$ grep error file.txt ___ out.txt', answer: '>', alts: [] },
+          { q: 'Append output to file', hint: '>>', context: 'john@kali:~/logs$ grep error file.txt ___ out.txt', answer: '>>', alts: [] },
+          { q: 'Count lines in file (wc flag)', hint: '-l', context: 'john@kali:~/logs$ wc __ file.txt\n42 file.txt', answer: '-l', alts: ['wc -l'] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-perms',
-    path: 'perms',
-    num: 'CH 04',
-    title: 'Permissions',
+    id: 'ch-perms', path: 'perms', num: 'CH 04', title: 'Permissions',
     challenges: [
       {
-        id: 'c009',
-        name: 'Reading Permissions',
-        icon: '👁️',
-        diff: 'medium',
-        xp: 100,
+        id: 'c009', name: 'Reading Permissions', icon: '👁️', diff: 'medium', xp: 100,
         unlocks: ['c010'],
         desc: 'Decode Linux file permission strings.',
         tasks: [
-          {
-            q: 'In -rwxr-xr--, what permission does the OWNER have?',
-            hint: 'Owner is the first set of 3 chars after the file type.',
-            context: `$ ls -l file.sh
--rwxr-xr-- 1 alice devs 1024 file.sh
- ^^^  (owner)`,
-            answer: 'rwx',
-            alts: ['read write execute', '7'],
-          },
-          {
-            q: 'In octal, what number represents rwx (read+write+execute)?',
-            hint: 'r=4, w=2, x=1. Add them together.',
-            context: `r = 4
-w = 2
-x = 1
-rwx = ?`,
-            answer: '7',
-            alts: ['4+2+1'],
-          },
-          {
-            q: 'What octal value represents rw-r--r-- (644)?',
-            hint: 'Owner rw-=6, group r--=4, others r--=4.',
-            context: `rw-  = 4+2+0 = 6
-r--  = 4+0+0 = 4
-r--  = 4+0+0 = 4
-Result: ___`,
-            answer: '644',
-            alts: [],
-          },
-          {
-            q: 'What command changes file permissions?',
-            hint: '"Change Mode".',
-            context: `$ _____ 755 script.sh`,
-            answer: 'chmod',
-            alts: [],
-          },
+          { q: 'Owner permissions in -rwxr-xr--', hint: 'first 3 bits', context: 'john@kali:~$ ls -l file\n-rwxr-xr-- 1 john john 123 file', answer: 'rwx', alts: ['7'] },
+          { q: 'Octal value of rwx', hint: '4+2+1', context: 'rwx = ?', answer: '7', alts: [] },
+          { q: 'Octal of rw-r--r--', hint: '6 4 4', context: 'rw-r--r-- = ?', answer: '644', alts: [] },
+          { q: 'Command to change permissions', hint: 'change mode', context: 'john@kali:~$ _____ 755 file', answer: 'chmod', alts: [] },
+          { q: 'Numeric value of read permission', hint: 'r=?', context: 'r = ?', answer: '4', alts: [] },
+          { q: 'Numeric value of write permission', hint: 'w=?', context: 'w = ?', answer: '2', alts: [] },
+          { q: 'Numeric value of execute permission', hint: 'x=?', context: 'x = ?', answer: '1', alts: [] },
+          { q: 'Group permissions in -rwxr-xr--', hint: 'middle 3', context: '-rwxr-xr--', answer: 'r-x', alts: ['5'] },
+          { q: 'Others permissions in -rwxr-xr--', hint: 'last 3', context: '-rwxr-xr--', answer: 'r--', alts: ['4'] },
+          { q: 'Symbol for no permission', hint: 'dash', context: 'rw- r-- ---', answer: '-', alts: [] },
+          { q: 'What does first character "d" mean?', hint: 'directory', context: 'drwxr-xr-x', answer: 'directory', alts: [] },
+          { q: 'Octal of 755 (rwxr-xr-x)', hint: '7,5,5', context: 'rwxr-xr-x = ?', answer: '755', alts: [] },
+          { q: 'Octal of 700 (rwx------)', hint: '7,0,0', context: 'rwx------ = ?', answer: '700', alts: [] },
+          { q: 'Octal of 777 (full permissions)', hint: 'all bits set', context: 'rwxrwxrwx = ?', answer: '777', alts: [] },
+          { q: 'Octal of 600 (rw-------)', hint: '6,0,0', context: 'rw------- = ?', answer: '600', alts: [] },
         ]
       },
       {
-        id: 'c010',
-        name: 'chmod in Practice',
-        icon: '🔑',
-        diff: 'medium',
-        xp: 110,
+        id: 'c010', name: 'chmod in Practice', icon: '🔑', diff: 'medium', xp: 110,
         unlocks: ['c011'],
-        desc: 'Apply permissions correctly in real scenarios.',
+        desc: 'Apply permissions correctly.',
         tasks: [
-          {
-            q: 'What chmod command makes a script executable for everyone?',
-            hint: '+x adds execute. a means all (or just use +x).',
-            context: `$ chmod ___ deploy.sh
-$ ls -l deploy.sh
--rwxr-xr-x 1 alice devs deploy.sh`,
-            answer: 'chmod +x',
-            alts: ['+x', 'chmod a+x', 'chmod 755'],
-          },
-          {
-            q: 'What chmod value sets rw------- (owner read+write only)?',
-            hint: 'Owner rw-=6, group ---=0, others ---=0.',
-            context: `$ chmod ___ ~/.ssh/id_rsa
-# Private key — only owner can read/write`,
-            answer: '600',
-            alts: ['chmod 600'],
-          },
-          {
-            q: 'What chmod value sets rwxr-xr-x (standard executable)?',
-            hint: 'Owner rwx=7, group r-x=5, others r-x=5.',
-            context: `$ chmod ___ /usr/local/bin/mytool`,
-            answer: '755',
-            alts: ['chmod 755'],
-          },
-          {
-            q: 'What flag applies chmod recursively to a directory tree?',
-            hint: 'Capital R for Recursive.',
-            context: `$ chmod _R_ 755 /var/www/
-# Sets all files and subdirs`,
-            answer: '-R',
-            alts: ['chmod -R'],
-          },
-          {
-            q: 'What command changes the owner of a file?',
-            hint: '"Change Owner".',
-            context: `$ _____ alice:devs project/`,
-            answer: 'chown',
-            alts: [],
-          },
+          { q: 'Make file executable (symbolic)', hint: '+x', context: 'john@kali:~/scripts$ chmod ___ script.sh', answer: '+x', alts: ['chmod +x'] },
+          { q: 'Set 755 permissions', hint: 'rwxr-xr-x', context: 'john@kali:~/scripts$ chmod ___ script.sh', answer: '755', alts: [] },
+          { q: 'Set 600 permissions', hint: 'private file', context: 'john@kali:~$ chmod ___ secret.txt', answer: '600', alts: [] },
+          { q: 'Recursive chmod flag', hint: 'capital R', context: 'john@kali:~$ chmod ___ 755 dir/', answer: '-R', alts: [] },
+          { q: 'Change file owner command', hint: 'change owner', context: 'john@kali:~$ _____ root file.txt', answer: 'chown', alts: [] },
+          { q: 'Change group only command', hint: 'chgrp', context: 'john@kali:~$ _____ dev file.txt', answer: 'chgrp', alts: [] },
+          { q: 'Add write permission (symbolic)', hint: '+w', context: 'john@kali:~$ chmod ___ file.txt', answer: '+w', alts: [] },
+          { q: 'Remove execute permission (symbolic)', hint: '-x', context: 'john@kali:~$ chmod ___ script.sh', answer: '-x', alts: [] },
+          { q: 'Set read for all users (symbolic)', hint: 'a+r', context: 'john@kali:~$ chmod ___ file.txt', answer: 'a+r', alts: [] },
+          { q: 'Remove write for group (symbolic)', hint: 'g-w', context: 'john@kali:~$ chmod ___ file.txt', answer: 'g-w', alts: [] },
+          { q: 'Give owner full access (symbolic)', hint: 'u+rwx', context: 'john@kali:~$ chmod ___ file.txt', answer: 'u+rwx', alts: [] },
+          { q: 'Remove all permissions for others', hint: 'o-rwx', context: 'john@kali:~$ chmod ___ file.txt', answer: 'o-rwx', alts: [] },
+          { q: 'Set permissions using symbolic (u=rw)', hint: 'u=rw', context: 'john@kali:~$ chmod ___ file.txt\n-rw-------', answer: 'u=rw', alts: [] },
+          { q: 'Change owner and group together', hint: 'user:group', context: 'john@kali:~$ chown _________ file.txt', answer: 'alice:devs', alts: ['user:group'] },
+          { q: 'Check file permissions command', hint: 'list long', context: 'john@kali:~$ ____ file.txt\n-rw-r--r--', answer: 'ls -l', alts: [] },
         ]
       },
       {
-        id: 'c011',
-        name: 'SUID & Special Bits',
-        icon: '⚠️',
-        diff: 'hard',
-        xp: 150,
-        unlocks: ['c012', 'c301'],
-        desc: 'Understand dangerous special permission bits used in privilege escalation.',
+        id: 'c011', name: 'SUID & Special Bits', icon: '⚠️', diff: 'hard', xp: 150,
+        unlocks: ['c012'],
+        desc: 'Special permissions and privilege escalation basics.',
         tasks: [
-          {
-            q: 'What special bit makes a program run as its OWNER (not the caller)?',
-            hint: 'Set User ID.',
-            context: `$ ls -l /usr/bin/passwd
--rwsr-xr-x 1 root root 59976 /usr/bin/passwd
-    ^ this "s" = SUID`,
-            answer: 'SUID',
-            alts: ['suid', 'setuid', 'set user id'],
-          },
-          {
-            q: 'What find command locates all SUID binaries on the system?',
-            hint: 'find / with -perm and the 4000 octal value.',
-            context: `$ find / __________ 2>/dev/null
-/usr/bin/sudo
-/usr/bin/vim.basic
-/usr/bin/passwd`,
-            answer: 'find / -perm -4000',
-            alts: ['-perm -4000', 'find / -perm -4000 2>/dev/null'],
-          },
-          {
-            q: 'What command adds the SUID bit to a binary?',
-            hint: 'chmod u+s (set user s bit).',
-            context: `$ chmod ____ /usr/bin/myprog
-$ ls -l /usr/bin/myprog
--rwsr-xr-x 1 root root myprog`,
-            answer: 'chmod u+s',
-            alts: ['u+s', 'chmod 4755'],
-          },
-          {
-            q: 'What is the sticky bit command for /tmp (only owners can delete their files)?',
-            hint: 'chmod +t adds the sticky bit.',
-            context: `$ chmod __ /tmp
-$ ls -ld /tmp
-drwxrwxrwt  (the t at end = sticky bit)`,
-            answer: 'chmod +t',
-            alts: ['+t', 'chmod 1777'],
-          },
+          { q: 'What does SUID allow?', hint: 'runs as owner', context: 'SUID allows a file to run with permissions of its ______', answer: 'owner', alts: ['file owner', 'setuid'] },
+          { q: 'Find SUID binaries (perm value)', hint: '4000', context: 'john@kali:~$ find / ___ -type f 2>/dev/null', answer: '-perm -4000', alts: [] },
+          { q: 'Add SUID bit (symbolic)', hint: 'u+s', context: 'john@kali:~$ chmod ___ file\n-rwsr-xr-x', answer: 'u+s', alts: [] },
+          { q: 'Remove SUID bit (symbolic)', hint: 'u-s', context: 'john@kali:~$ chmod ___ file\n-rwxr-xr-x', answer: 'u-s', alts: [] },
+          { q: 'Sticky bit command', hint: '+t', context: 'john@kali:~$ chmod ___ /tmp\ndrwxrwxrwt', answer: '+t', alts: [] },
+          { q: 'Sticky bit octal value', hint: '1777', context: 'drwxrwxrwt = ?', answer: '1777', alts: [] },
+          { q: 'What does SGID mean?', hint: 'group id', context: 'SGID allows execution with _____ group privileges', answer: 'file', alts: ['group', 'setgid'] },
+          { q: 'Add SGID bit (symbolic)', hint: 'g+s', context: 'john@kali:~$ chmod ___ dir\ndrwxr-sr-x', answer: 'g+s', alts: [] },
+          { q: 'Remove SGID bit (symbolic)', hint: 'g-s', context: 'john@kali:~$ chmod ___ dir\ndrwxr-xr-x', answer: 'g-s', alts: [] },
+          { q: 'SUID octal value', hint: '4000', context: 'SUID bit octal = ?', answer: '4000', alts: [] },
+          { q: 'SGID octal value', hint: '2000', context: 'SGID bit octal = ?', answer: '2000', alts: [] },
+          { q: 'Sticky bit octal value (standalone)', hint: '1000', context: 'Sticky bit = ?', answer: '1000', alts: [] },
+          { q: 'Letter shown for SUID in ls -l', hint: 's in owner execute', context: '-rwsr-xr-x', answer: 's', alts: [] },
+          { q: 'Letter shown for sticky bit in ls -l', hint: 't in others execute', context: 'drwxrwxrwt', answer: 't', alts: [] },
+          { q: 'Show current umask value', hint: 'umask command', context: 'john@kali:~$ ______\n0022', answer: 'umask', alts: [] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-users',
-    path: 'users',
-    num: 'CH 05',
-    title: 'Users & Groups',
+    id: 'ch-users', path: 'users', num: 'CH 05', title: 'Users & Groups',
     challenges: [
       {
-        id: 'c012',
-        name: 'User Enumeration',
-        icon: '👤',
-        diff: 'medium',
-        xp: 110,
+        id: 'c012', name: 'User Enumeration', icon: '👤', diff: 'medium', xp: 110,
         unlocks: ['c013'],
         desc: 'Enumerate and understand system users.',
         tasks: [
-          {
-            q: 'What command shows your current user ID and group memberships?',
-            hint: 'Two letters — identity.',
-            context: `$ __
-uid=1000(alice) gid=1000(alice) groups=1000(alice),27(sudo),998(docker)`,
-            answer: 'id',
-            alts: [],
-          },
-          {
-            q: 'What file contains all user accounts on Linux?',
-            hint: 'It\'s in /etc/ and has "passwd" in the name.',
-            context: `$ cat _____________
-root:x:0:0:root:/root:/bin/bash
-alice:x:1000:1000::/home/alice:/bin/bash`,
-            answer: '/etc/passwd',
-            alts: ['cat /etc/passwd', '/etc/passwd'],
-          },
-          {
-            q: 'What file stores hashed passwords (root only)?',
-            hint: 'Like a "shadow" of /etc/passwd.',
-            context: `$ sudo cat /etc/______
-root:$6$xyz$HASH:19000:0:99999:::`,
-            answer: '/etc/shadow',
-            alts: ['etc/shadow', '/etc/shadow'],
-          },
-          {
-            q: 'What command shows who is currently logged in?',
-            hint: 'One word — "who is logged in?"',
-            context: `$ ___
-alice    pts/0   2026-03-20 14:00`,
-            answer: 'who',
-            alts: ['w'],
-          },
-          {
-            q: 'What command shows recent login history?',
-            hint: '"Last" time someone logged in.',
-            context: `$ ____
-alice    pts/0  192.168.1.50   Fri Mar 20 14:00
-root     tty1                  Fri Mar 20 09:00`,
-            answer: 'last',
-            alts: [],
-          },
+          { q: 'Show current user ID and groups', hint: 'id', context: 'john@kali:~$ __\nuid=1000(john) gid=1000(john)', answer: 'id', alts: [] },
+          { q: 'File with all user accounts', hint: '/etc/passwd', context: 'john@kali:~$ cat ______\nroot:x:0:0:root:/root:/bin/bash', answer: '/etc/passwd', alts: [] },
+          { q: 'File with password hashes', hint: 'shadow', context: 'john@kali:~$ sudo cat ______\nroot:$6$hash...', answer: '/etc/shadow', alts: [] },
+          { q: 'Show logged-in users', hint: 'who', context: 'john@kali:~$ ___\njohn pts/0', answer: 'who', alts: ['w'] },
+          { q: 'Show login history', hint: 'last', context: 'john@kali:~$ ____\njohn pts/0 Fri Mar 20', answer: 'last', alts: [] },
+          { q: 'Show failed logins', hint: 'bad logins', context: 'john@kali:~$ _____\nroot pts/0 192.168.1.5', answer: 'lastb', alts: [] },
+          { q: 'Print current username', hint: 'whoami', context: 'john@kali:~$ ______\njohn', answer: 'whoami', alts: [] },
+          { q: 'Show effective username flag for id', hint: 'id -un', context: 'john@kali:~$ id ___\njohn', answer: '-un', alts: [] },
+          { q: 'List groups of current user', hint: 'groups', context: 'john@kali:~$ ______\njohn sudo docker', answer: 'groups', alts: [] },
+          { q: 'Check sudo rights', hint: 'sudo -l', context: 'john@kali:~$ ______\nUser john may run...', answer: 'sudo -l', alts: [] },
+          { q: 'List users with shell access (file)', hint: '/etc/passwd', context: 'john@kali:~$ grep bash ______\njohn:x:1000:/bin/bash', answer: '/etc/passwd', alts: [] },
+          { q: 'Show environment variables', hint: 'env', context: 'john@kali:~$ ____\nPATH=/usr/bin', answer: 'env', alts: [] },
+          { q: 'Show current terminal user', hint: 'logname', context: 'john@kali:~$ ______\njohn', answer: 'logname', alts: [] },
+          { q: 'File listing system groups', hint: '/etc/group', context: 'john@kali:~$ cat _________\nsudo:x:27:john', answer: '/etc/group', alts: [] },
+          { q: 'Check if specific user exists', hint: 'id username', context: 'john@kali:~$ id alice\nuid=1001(alice)', answer: 'id', alts: [] },
         ]
       },
       {
-        id: 'c013',
-        name: 'User Management',
-        icon: '🔧',
-        diff: 'medium',
-        xp: 120,
+        id: 'c013', name: 'User Management', icon: '🔧', diff: 'medium', xp: 120,
         unlocks: ['c014'],
-        desc: 'Create, modify and delete system users.',
+        desc: 'Manage system users and groups.',
         tasks: [
-          {
-            q: 'What command creates a new user with a home directory?',
-            hint: '"useradd" with the -m flag for home.',
-            context: `$ useradd __ -s /bin/bash newuser
-$ ls /home/
-newuser/`,
-            answer: 'useradd -m',
-            alts: ['-m', 'useradd'],
-          },
-          {
-            q: 'What command sets or changes a user\'s password?',
-            hint: 'Pass...word.',
-            context: `$ ______ alice
-New password:
-Retype new password:
-passwd: password updated successfully`,
-            answer: 'passwd',
-            alts: [],
-          },
-          {
-            q: 'What usermod flag APPENDS a user to a group without removing existing groups?',
-            hint: '-a for append (ALWAYS use with -G).',
-            context: `$ usermod __ -G docker alice
-# -a = append (without -a, it REPLACES groups!)`,
-            answer: '-aG',
-            alts: ['-a', 'usermod -aG'],
-          },
-          {
-            q: 'What command deletes a user AND their home directory?',
-            hint: 'userdel with -r flag.',
-            context: `$ userdel __ olduser
-# Removes /home/olduser too`,
-            answer: 'userdel -r',
-            alts: ['-r'],
-          },
+          { q: 'Create user with home directory (flag)', hint: '-m', context: 'root@kali:~# useradd ___ alice\n# /home/alice created', answer: '-m', alts: [] },
+          { q: 'Set or change password', hint: 'passwd', context: 'root@kali:~# ______ alice\nNew password:', answer: 'passwd', alts: [] },
+          { q: 'Delete user', hint: 'userdel', context: 'root@kali:~# ______ alice', answer: 'userdel', alts: [] },
+          { q: 'Delete user with home (flag)', hint: '-r', context: 'root@kali:~# userdel ___ alice\n# home removed', answer: '-r', alts: [] },
+          { q: 'Append user to group (flags)', hint: '-aG', context: 'root@kali:~# usermod ___ sudo alice\n# added without removing others', answer: '-aG', alts: [] },
+          { q: 'Create group', hint: 'groupadd', context: 'root@kali:~# ______ devs', answer: 'groupadd', alts: [] },
+          { q: 'Delete group', hint: 'groupdel', context: 'root@kali:~# ______ devs', answer: 'groupdel', alts: [] },
+          { q: 'Change primary group (flag)', hint: '-g', context: 'root@kali:~# usermod ___ devs alice', answer: '-g', alts: [] },
+          { q: 'Lock user account (flag)', hint: '-l', context: 'root@kali:~# usermod ___ alice\n# account locked', answer: '-l', alts: [] },
+          { q: 'Unlock user account (flag)', hint: '-U', context: 'root@kali:~# usermod ___ alice\n# account unlocked', answer: '-U', alts: [] },
+          { q: 'Change user shell (flag)', hint: '-s', context: 'root@kali:~# usermod ___ /bin/bash alice', answer: '-s', alts: [] },
+          { q: 'Change username (flag)', hint: '-l', context: 'root@kali:~# usermod ___ newname oldname', answer: '-l', alts: [] },
+          { q: 'Create system user (flag)', hint: '-r', context: 'root@kali:~# useradd ___ service\n# system account', answer: '-r', alts: [] },
+          { q: 'Interactive user creation (Debian)', hint: 'adduser', context: 'root@kali:~# _______ alice\nAdding user alice...', answer: 'adduser', alts: [] },
+          { q: 'Add user to multiple groups (flag)', hint: '-G', context: 'root@kali:~# usermod ___ sudo,docker alice', answer: '-G', alts: [] },
         ]
       },
       {
-        id: 'c014',
-        name: 'sudo & Privilege',
-        icon: '👑',
-        diff: 'medium',
-        xp: 130,
-        unlocks: ['c015', 'c401'],
-        desc: 'Master sudo for privilege escalation.',
+        id: 'c014', name: 'sudo & Privilege', icon: '👑', diff: 'medium', xp: 130,
+        unlocks: ['c015'],
+        desc: 'Privilege escalation basics using sudo.',
         tasks: [
-          {
-            q: 'What command lists what sudo permissions YOU have?',
-            hint: 'sudo with -l to list.',
-            context: `$ sudo ___
-User alice may run the following commands:
-    (ALL : ALL) ALL`,
-            answer: 'sudo -l',
-            alts: ['-l'],
-          },
-          {
-            q: 'What sudo flag gives you an interactive root LOGIN shell?',
-            hint: '-i for interactive / init login.',
-            context: `$ sudo __
-root@kali:~# whoami
-root`,
-            answer: 'sudo -i',
-            alts: ['-i'],
-          },
-          {
-            q: 'What command safely edits the sudoers file?',
-            hint: 'vi + sudo = visudo. NEVER edit /etc/sudoers directly.',
-            context: `$ ______
-# Opens /etc/sudoers with syntax checking`,
-            answer: 'visudo',
-            alts: ['sudo visudo'],
-          },
-          {
-            q: 'What sudoers entry gives alice full root access with no password?',
-            hint: 'NOPASSWD means no password needed.',
-            context: `# In /etc/sudoers:
-alice ALL=(ALL) _________: ALL`,
-            answer: 'NOPASSWD',
-            alts: ['nopasswd'],
-          },
+          { q: 'List sudo permissions (flag)', hint: '-l', context: 'john@kali:~$ sudo ___\nUser john may run...', answer: '-l', alts: ['sudo -l'] },
+          { q: 'Get root login shell (flag)', hint: '-i', context: 'john@kali:~$ sudo ___\nroot@kali:~#', answer: '-i', alts: [] },
+          { q: 'Run single command as root', hint: 'sudo cmd', context: 'john@kali:~$ ______ id\nuid=0(root)', answer: 'sudo', alts: [] },
+          { q: 'Edit sudoers safely', hint: 'visudo', context: 'root@kali:~# ______\n# editing sudoers safely', answer: 'visudo', alts: [] },
+          { q: 'What does NOPASSWD mean in sudoers?', hint: 'no password', context: 'john ALL=(ALL) NOPASSWD: ALL', answer: 'no password', alts: ['nopasswd'] },
+          { q: 'Check sudo version (flag)', hint: '--version', context: 'john@kali:~$ sudo ______\nSudo version 1.9', answer: '--version', alts: [] },
+          { q: 'Switch to root user', hint: 'su', context: 'john@kali:~$ ___ -\nPassword:', answer: 'su', alts: [] },
+          { q: 'sudo uses which user password?', hint: 'current user', context: 'sudo requires ___________ password', answer: 'user', alts: ['your password', 'current user password'] },
+          { q: 'Run command as another user (flag)', hint: '-u', context: 'john@kali:~$ sudo ___ bob id', answer: '-u', alts: [] },
+          { q: 'Check current user after sudo su', hint: 'whoami', context: 'root@kali:~# ______\nroot', answer: 'whoami', alts: [] },
+          { q: 'Find path of sudo binary', hint: 'which', context: 'john@kali:~$ ______ sudo\n/usr/bin/sudo', answer: 'which', alts: [] },
+          { q: 'Check sudo config file path', hint: '/etc/sudoers', context: 'root@kali:~# cat ______', answer: '/etc/sudoers', alts: [] },
+          { q: 'Common misconfig keyword for easy escalation', hint: 'NOPASSWD', context: 'sudoers misconfig: ______', answer: 'NOPASSWD', alts: [] },
+          { q: 'Run shell via sudo', hint: 'bash', context: 'john@kali:~$ sudo ______\nroot shell opened', answer: 'bash', alts: [] },
+          { q: 'Invalidate sudo timestamp (flag)', hint: '-k', context: 'john@kali:~$ sudo ___\n# next sudo asks password again', answer: '-k', alts: [] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-processes',
-    path: 'processes',
-    num: 'CH 06',
-    title: 'Process Control',
+    id: 'ch-processes', path: 'processes', num: 'CH 06', title: 'Process Control',
     challenges: [
       {
-        id: 'c015',
-        name: 'Viewing Processes',
-        icon: '⚙️',
-        diff: 'medium',
-        xp: 110,
+        id: 'c015', name: 'Viewing Processes', icon: '⚙️', diff: 'medium', xp: 110,
         unlocks: ['c016'],
         desc: 'List, inspect and monitor running processes.',
         tasks: [
-          {
-            q: 'What command shows ALL running processes for ALL users?',
-            hint: 'ps with aux flags (BSD style).',
-            context: `$ ps ___
-USER       PID %CPU %MEM COMMAND
-root         1  0.0  0.1 /sbin/init
-alice     1337  0.5  1.2 python3 app.py`,
-            answer: 'ps aux',
-            alts: ['aux', 'ps -ef'],
-          },
-          {
-            q: 'What command shows an interactive real-time process viewer?',
-            hint: 'Like watching processes from the "top".',
-            context: `# Interactive display, updates live
-# Press q to quit`,
-            answer: 'top',
-            alts: ['htop'],
-          },
-          {
-            q: 'What command finds the PID of a process by name?',
-            hint: '"pgrep" — process grep.',
-            context: `$ _____ nginx
-1234
-5678`,
-            answer: 'pgrep',
-            alts: ['pgrep nginx'],
-          },
-          {
-            q: 'What command lists all processes using port 80?',
-            hint: 'lsof -i :[port]',
-            context: `$ lsof ___:80
-COMMAND  PID   USER   FD   TYPE
-nginx   1234   root   6u  IPv4`,
-            answer: 'lsof -i :80',
-            alts: ['-i :80', 'lsof -i'],
-          },
+          { q: 'Show all processes BSD style', hint: 'ps aux', context: 'john@kali:~$ ps ___\nUSER PID %CPU COMMAND', answer: 'aux', alts: ['ps aux'] },
+          { q: 'Show all processes System V style', hint: 'ps -ef', context: 'john@kali:~$ ps ___\nUID PID PPID', answer: '-ef', alts: [] },
+          { q: 'Interactive real-time process viewer', hint: 'top', context: 'john@kali:~$ ____\nTasks: 100 total', answer: 'top', alts: ['htop'] },
+          { q: 'Enhanced interactive viewer', hint: 'htop', context: 'john@kali:~$ ____\n# colorful process list', answer: 'htop', alts: [] },
+          { q: 'Find PID by process name', hint: 'pgrep', context: 'john@kali:~$ ____ nginx\n1234', answer: 'pgrep', alts: [] },
+          { q: 'List processes using port 80', hint: 'lsof -i', context: 'john@kali:~$ lsof ___:80\nnginx 1234', answer: '-i', alts: ['-i :80'] },
+          { q: 'Show listening ports with processes', hint: 'ss -tulnp', context: 'john@kali:~$ ____ -tulnp\nLISTEN 80', answer: 'ss', alts: [] },
+          { q: 'Show process tree', hint: 'pstree', context: 'john@kali:~$ ______\nsystemd-+-nginx', answer: 'pstree', alts: [] },
+          { q: 'Filter processes by name in ps', hint: 'grep', context: 'john@kali:~$ ps aux | ____ nginx', answer: 'grep', alts: [] },
+          { q: 'Show current shell PID variable', hint: '$$', context: 'john@kali:~$ echo ____\n3456', answer: '$$', alts: [] },
+          { q: 'Show parent PID variable', hint: '$PPID', context: 'john@kali:~$ echo ____\n1234', answer: '$PPID', alts: [] },
+          { q: 'List open files of process (flag)', hint: 'lsof -p', context: 'john@kali:~$ lsof ___ 1234', answer: '-p', alts: [] },
+          { q: 'Show memory usage human readable', hint: 'free -h', context: 'john@kali:~$ ____ -h\nMem: 2.0G', answer: 'free', alts: [] },
+          { q: 'Check uptime and load averages', hint: 'uptime', context: 'john@kali:~$ ____\nload average: 0.01', answer: 'uptime', alts: [] },
+          { q: 'Sort ps by memory usage (flag)', hint: '--sort=-%mem', context: 'john@kali:~$ ps aux _________\n# highest memory first', answer: '--sort=-%mem', alts: [] },
         ]
       },
       {
-        id: 'c016',
-        name: 'Signals & Kill',
-        icon: '💀',
-        diff: 'medium',
-        xp: 120,
+        id: 'c016', name: 'Signals & Kill', icon: '💀', diff: 'medium', xp: 120,
         unlocks: ['c017'],
-        desc: 'Send signals to processes and control their lifecycle.',
+        desc: 'Control processes using signals.',
         tasks: [
-          {
-            q: 'What command sends SIGTERM (graceful stop) to PID 1234?',
-            hint: 'kill [pid] — no flag needed for SIGTERM.',
-            context: `$ _____ 1234
-# Process receives SIGTERM and shuts down gracefully`,
-            answer: 'kill 1234',
-            alts: ['kill'],
-          },
-          {
-            q: 'What signal number FORCE kills a process (cannot be ignored)?',
-            hint: 'SIGKILL is signal number 9.',
-            context: `$ kill ___ 1234
-# Process is immediately terminated, no cleanup`,
-            answer: '-9',
-            alts: ['9', 'kill -9', 'SIGKILL'],
-          },
-          {
-            q: 'What command kills all processes named "apache2"?',
-            hint: '"kill all" as one word.',
-            context: `$ _______ apache2
-# Kills every process named apache2`,
-            answer: 'killall apache2',
-            alts: ['killall', 'pkill apache2'],
-          },
-          {
-            q: 'What keyboard shortcut kills the currently running foreground process?',
-            hint: 'Ctrl + C.',
-            context: `# While a command is running:
-^C
-# Process is terminated`,
-            answer: 'Ctrl+C',
-            alts: ['ctrl+c', 'ctrl c', '^C'],
-          },
+          { q: 'Send SIGTERM to PID 1234', hint: 'kill PID', context: 'john@kali:~$ _____ 1234\n# process terminated gracefully', answer: 'kill 1234', alts: ['kill'] },
+          { q: 'Force kill process (signal number)', hint: '-9', context: 'john@kali:~$ kill ___ 1234\n# killed immediately', answer: '-9', alts: [] },
+          { q: 'Kill by name', hint: 'killall', context: 'john@kali:~$ ______ nginx', answer: 'killall', alts: ['killall nginx'] },
+          { q: 'Kill using pkill', hint: 'pkill', context: 'john@kali:~$ ______ nginx', answer: 'pkill', alts: [] },
+          { q: 'List all signals (flag)', hint: '-l', context: 'john@kali:~$ kill ___\nHUP INT KILL', answer: '-l', alts: [] },
+          { q: 'SIGTERM signal number', hint: '15', context: 'SIGTERM = ?', answer: '15', alts: [] },
+          { q: 'SIGKILL signal number', hint: '9', context: 'SIGKILL = ?', answer: '9', alts: [] },
+          { q: 'SIGSTOP signal number', hint: '19', context: 'SIGSTOP = ?', answer: '19', alts: [] },
+          { q: 'Stop/pause process signal name', hint: 'SIGSTOP', context: 'john@kali:~$ kill -___ 1234', answer: 'STOP', alts: ['SIGSTOP'] },
+          { q: 'Resume paused process signal name', hint: 'SIGCONT', context: 'john@kali:~$ kill -___ 1234', answer: 'CONT', alts: ['SIGCONT'] },
+          { q: 'Interrupt foreground process shortcut', hint: 'Ctrl+C', context: 'running: ping google.com\n# press:', answer: 'Ctrl+C', alts: ['^C'] },
+          { q: 'Suspend foreground process shortcut', hint: 'Ctrl+Z', context: 'running: nano file.txt\n# press:', answer: 'Ctrl+Z', alts: ['^Z'] },
+          { q: 'Send SIGINT (signal number flag)', hint: '-2', context: 'john@kali:~$ kill ___ 1234', answer: '-2', alts: [] },
+          { q: 'Graceful reload signal name', hint: 'HUP', context: 'john@kali:~$ kill -___ 1234\n# nginx reloads config', answer: 'HUP', alts: ['SIGHUP', '-HUP'] },
+          { q: 'Kill all processes owned by a user (flag)', hint: 'pkill -u', context: 'root@kali:~# pkill ___ alice', answer: '-u', alts: [] },
         ]
       },
       {
-        id: 'c017',
-        name: 'Background Jobs & tmux',
-        icon: '🖥️',
-        diff: 'hard',
-        xp: 140,
+        id: 'c017', name: 'Background Jobs & tmux', icon: '🖥️', diff: 'hard', xp: 140,
         unlocks: ['c501'],
-        desc: 'Run jobs in background and use persistent sessions.',
+        desc: 'Background jobs and persistent sessions.',
         tasks: [
-          {
-            q: 'What symbol at the end of a command runs it in the background?',
-            hint: 'Ampersand.',
-            context: `$ python3 server.py _
-[1] 4321
-$   (prompt returns immediately)`,
-            answer: '&',
-            alts: [],
-          },
-          {
-            q: 'What command lists current background jobs?',
-            hint: '"jobs" — lists your shell jobs.',
-            context: `$ ____
-[1]+  Running    python3 server.py &
-[2]-  Stopped    vim notes.txt`,
-            answer: 'jobs',
-            alts: [],
-          },
-          {
-            q: 'What command brings background job #1 to the foreground?',
-            hint: '"fg" for foreground, %1 for job 1.',
-            context: `$ __ %1
-python3 server.py  (now in foreground)`,
-            answer: 'fg %1',
-            alts: ['fg', 'fg %1'],
-          },
-          {
-            q: 'What command creates a new named tmux session called "dev"?',
-            hint: 'tmux new -s [name]',
-            context: `$ tmux ___ -s dev
-# New session, survives terminal close`,
-            answer: 'tmux new -s dev',
-            alts: ['tmux new', 'new -s dev'],
-          },
-          {
-            q: 'What tmux key detaches from the current session?',
-            hint: 'Ctrl+B then d.',
-            context: `# Inside tmux:
-Ctrl+B then ___
-[detached (from session dev)]`,
-            answer: 'Ctrl+B d',
-            alts: ['d', 'ctrl+b d'],
-          },
+          { q: 'Symbol to run command in background', hint: '&', context: 'john@kali:~$ sleep 100 _\n[1] 4321', answer: '&', alts: [] },
+          { q: 'List background/suspended jobs', hint: 'jobs', context: 'john@kali:~$ ____\n[1]+ Running sleep 100', answer: 'jobs', alts: [] },
+          { q: 'Bring job #1 to foreground', hint: 'fg %1', context: 'john@kali:~$ __ %1\nsleep 100 (foreground)', answer: 'fg', alts: ['fg %1'] },
+          { q: 'Resume stopped job #1 in background', hint: 'bg %1', context: 'john@kali:~$ __ %1\n[1]+ sleep 100 &', answer: 'bg', alts: [] },
+          { q: 'Kill job by number', hint: '%1', context: 'john@kali:~$ kill ____', answer: '%1', alts: [] },
+          { q: 'Start new named tmux session', hint: 'new -s', context: 'john@kali:~$ tmux ___ -s dev\n# session "dev" started', answer: 'new', alts: ['new -s'] },
+          { q: 'List tmux sessions', hint: 'tmux ls', context: 'john@kali:~$ tmux ___\n0: dev', answer: 'ls', alts: [] },
+          { q: 'Attach to tmux session named dev', hint: 'attach -t', context: 'john@kali:~$ tmux ___ -t dev', answer: 'attach', alts: ['attach -t dev'] },
+          { q: 'Detach from tmux session shortcut', hint: 'Ctrl+B d', context: 'inside tmux session\n# press:', answer: 'Ctrl+B d', alts: [] },
+          { q: 'Kill tmux session named dev', hint: 'kill-session', context: 'john@kali:~$ tmux ___ -t dev', answer: 'kill-session', alts: [] },
+          { q: 'tmux split pane vertically shortcut', hint: 'Ctrl+B %', context: 'inside tmux\n# Ctrl+B then:', answer: '%', alts: ['Ctrl+B %'] },
+          { q: 'tmux split pane horizontally shortcut', hint: 'Ctrl+B "', context: 'inside tmux\n# Ctrl+B then:', answer: '"', alts: ['Ctrl+B "'] },
+          { q: 'Create new tmux window shortcut', hint: 'Ctrl+B c', context: 'inside tmux\n# Ctrl+B then:', answer: 'c', alts: ['Ctrl+B c'] },
+          { q: 'Flag to name a new tmux session', hint: '-s', context: 'john@kali:~$ tmux new ___ dev', answer: '-s', alts: [] },
+          { q: 'Run command that survives terminal close', hint: 'nohup', context: 'john@kali:~$ _____ cmd &\n# keeps running after logout', answer: 'nohup', alts: [] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-net',
-    path: 'networking',
-    num: 'CH 07',
-    title: 'Networking',
+    id: 'ch-net', path: 'networking', num: 'CH 07', title: 'Networking',
     challenges: [
       {
-        id: 'c101',
-        name: 'Network Basics',
-        icon: '🌐',
-        diff: 'medium',
-        xp: 110,
+        id: 'c101', name: 'Network Basics', icon: '🌐', diff: 'medium', xp: 110,
         unlocks: ['c102'],
         desc: 'Check interfaces, IPs and connectivity.',
         tasks: [
-          {
-            q: 'What command shows all network interfaces and IPs?',
-            hint: '"ip addr" — the modern replacement for ifconfig.',
-            context: `$ ip ____
-2: eth0: <BROADCAST,MULTICAST,UP>
-    inet 192.168.1.50/24`,
-            answer: 'ip addr',
-            alts: ['ip a', 'ifconfig'],
-          },
-          {
-            q: 'What command tests if a host is reachable?',
-            hint: 'Like a sonar ping.',
-            context: `$ _____ -c 4 google.com
-PING google.com: 56 bytes, 64 bytes, icmp_seq=1 ttl=115`,
-            answer: 'ping',
-            alts: ['ping -c 4'],
-          },
-          {
-            q: 'What command lists all listening TCP/UDP ports with processes?',
-            hint: 'ss -tulnp — the modern replacement for netstat.',
-            context: `$ ss ______
-Proto  Local Address   PID/Program
-tcp    0.0.0.0:22     1234/sshd
-tcp    0.0.0.0:80     5678/nginx`,
-            answer: 'ss -tulnp',
-            alts: ['-tulnp', 'ss -tuln', 'netstat -tulnp'],
-          },
-          {
-            q: 'What command traces the network path to a destination?',
-            hint: '"trace" the "route".',
-            context: `$ __________ google.com
- 1  192.168.1.1  1.2 ms
- 2  10.0.0.1     5.4 ms`,
-            answer: 'traceroute',
-            alts: ['traceroute google.com'],
-          },
+          { q: 'Show network interfaces (modern)', hint: 'ip addr', context: 'john@kali:~$ ip ___\n2: eth0: inet 192.168.1.10', answer: 'addr', alts: ['a', 'ip addr'] },
+          { q: 'Show routing table', hint: 'ip route', context: 'john@kali:~$ ip _____\ndefault via 192.168.1.1', answer: 'route', alts: ['r'] },
+          { q: 'Show only IPv4 addresses (flag)', hint: '-4', context: 'john@kali:~$ ip -_ addr\ninet 192.168.1.10', answer: '4', alts: ['-4'] },
+          { q: 'Show only IPv6 addresses (flag)', hint: '-6', context: 'john@kali:~$ ip -_ addr\ninet6 fe80::1', answer: '6', alts: ['-6'] },
+          { q: 'Ping a host', hint: 'ping', context: 'john@kali:~$ _____ google.com\n64 bytes from...', answer: 'ping', alts: [] },
+          { q: 'Limit ping to 4 packets (flag)', hint: '-c', context: 'john@kali:~$ ping ___ 4 google.com', answer: '-c', alts: [] },
+          { q: 'Check listening ports with ss (flags)', hint: '-tulnp', context: 'john@kali:~$ ss ______\nLISTEN 0 128 :80', answer: '-tulnp', alts: [] },
+          { q: 'Show only TCP sockets (flag for ss)', hint: '-t', context: 'john@kali:~$ ss ___\nLISTEN tcp', answer: '-t', alts: [] },
+          { q: 'Show only UDP sockets (flag for ss)', hint: '-u', context: 'john@kali:~$ ss ___\nUNCONN udp', answer: '-u', alts: [] },
+          { q: 'Show process using port (command)', hint: 'lsof', context: 'john@kali:~$ _____ -i :80\nnginx 1234', answer: 'lsof', alts: [] },
+          { q: 'Trace route to host', hint: 'traceroute', context: 'john@kali:~$ __________ google.com\n1 192.168.1.1', answer: 'traceroute', alts: [] },
+          { q: 'Better traceroute alternative', hint: 'mtr', context: 'john@kali:~$ ____ google.com\nLoss%', answer: 'mtr', alts: [] },
+          { q: 'Show ARP table (modern)', hint: 'ip neigh', context: 'john@kali:~$ ip ______\n192.168.1.1 dev eth0 lladdr', answer: 'neigh', alts: ['ip neigh'] },
+          { q: 'Show interface statistics (ip flag)', hint: '-s', context: 'john@kali:~$ ip -_ link\nRX: bytes', answer: 's', alts: ['-s'] },
+          { q: 'Enable a network interface', hint: 'ip link set up', context: 'john@kali:~$ ip link set eth0 __\n# interface up', answer: 'up', alts: [] },
         ]
       },
       {
-        id: 'c102',
-        name: 'DNS & Downloads',
-        icon: '🔗',
-        diff: 'medium',
-        xp: 120,
+        id: 'c102', name: 'DNS & Downloads', icon: '🔗', diff: 'medium', xp: 120,
         unlocks: ['c103'],
-        desc: 'Query DNS and transfer files over the network.',
+        desc: 'DNS queries and file transfers.',
         tasks: [
-          {
-            q: 'What command does a detailed DNS lookup for a domain?',
-            hint: 'Like digging for DNS info.',
-            context: `$ ___ google.com
-;; ANSWER SECTION:
-google.com.  300  IN  A  142.250.195.110`,
-            answer: 'dig',
-            alts: ['nslookup'],
-          },
-          {
-            q: 'What dig flag shows only the resolved IP (short output)?',
-            hint: '--short',
-            context: `$ dig +_____ google.com
-142.250.195.110`,
-            answer: '+short',
-            alts: ['dig +short'],
-          },
-          {
-            q: 'What command downloads a file from a URL?',
-            hint: 'World Wide Web get.',
-            context: `$ _____ https://example.com/file.zip
---2026-03-20-- https://example.com/file.zip
-Saving to: 'file.zip'`,
-            answer: 'wget',
-            alts: [],
-          },
-          {
-            q: 'What curl flag saves the output to a specific file?',
-            hint: '-o for output file.',
-            context: `$ curl __ output.zip https://example.com/file.zip`,
-            answer: '-o',
-            alts: ['curl -o'],
-          },
-          {
-            q: 'What curl flag shows only the response HEADERS?',
-            hint: 'Capital I — like "Info".',
-            context: `$ curl __ https://example.com
-HTTP/1.1 200 OK
-Content-Type: text/html
-Server: nginx`,
-            answer: '-I',
-            alts: ['curl -I', '--head'],
-          },
+          { q: 'Detailed DNS query command', hint: 'dig', context: 'john@kali:~$ ___ google.com\nANSWER SECTION', answer: 'dig', alts: ['nslookup'] },
+          { q: 'Short dig output flag', hint: '+short', context: 'john@kali:~$ dig ___ google.com\n142.250.x.x', answer: '+short', alts: [] },
+          { q: 'Query MX records', hint: 'MX', context: 'john@kali:~$ dig google.com ___', answer: 'MX', alts: [] },
+          { q: 'Query NS records', hint: 'NS', context: 'john@kali:~$ dig google.com ___', answer: 'NS', alts: [] },
+          { q: 'Query TXT records', hint: 'TXT', context: 'john@kali:~$ dig google.com ___', answer: 'TXT', alts: [] },
+          { q: 'Download file with wget', hint: 'wget', context: 'john@kali:~$ _____ http://site/file.txt\nSaving to: file.txt', answer: 'wget', alts: [] },
+          { q: 'Download file with curl (flag)', hint: '-O', context: 'john@kali:~$ curl ___ http://site/file.txt', answer: '-O', alts: [] },
+          { q: 'Save curl output to file (flag)', hint: '-o', context: 'john@kali:~$ curl ___ out.txt http://site', answer: '-o', alts: [] },
+          { q: 'Show only response headers (curl flag)', hint: '-I', context: 'john@kali:~$ curl ___ http://site\nHTTP/1.1 200 OK', answer: '-I', alts: [] },
+          { q: 'Follow redirects (curl flag)', hint: '-L', context: 'john@kali:~$ curl ___ http://bit.ly/...', answer: '-L', alts: [] },
+          { q: 'Silent curl output (flag)', hint: '-s', context: 'john@kali:~$ curl ___ http://site', answer: '-s', alts: [] },
+          { q: 'Verbose curl output (flag)', hint: '-v', context: 'john@kali:~$ curl ___ http://site\n* Connected to...', answer: '-v', alts: [] },
+          { q: 'Ignore SSL cert errors (curl flag)', hint: '-k', context: 'john@kali:~$ curl ___ https://self-signed.site', answer: '-k', alts: ['--insecure'] },
+          { q: 'Continue interrupted wget download (flag)', hint: '-c', context: 'john@kali:~$ wget ___ http://site/bigfile.zip', answer: '-c', alts: [] },
+          { q: 'Reverse DNS lookup with dig (flag)', hint: '-x', context: 'john@kali:~$ dig ___ 8.8.8.8\ndns.google.', answer: '-x', alts: [] },
         ]
       },
       {
-        id: 'c103',
-        name: 'SSH & Port Forwarding',
-        icon: '🔐',
-        diff: 'hard',
-        xp: 160,
+        id: 'c103', name: 'SSH & Port Forwarding', icon: '🔐', diff: 'hard', xp: 160,
         unlocks: ['c601'],
-        desc: 'Master SSH for remote access and network tunneling.',
+        desc: 'SSH access and tunneling.',
         tasks: [
-          {
-            q: 'What command generates a new SSH key pair (ed25519)?',
-            hint: 'ssh-keygen -t ed25519',
-            context: `$ ssh-keygen ___ ed25519
-Generating public/private ed25519 key pair.
-Enter file: ~/.ssh/id_ed25519`,
-            answer: 'ssh-keygen -t ed25519',
-            alts: ['ssh-keygen', '-t ed25519'],
-          },
-          {
-            q: 'What command copies your public key to a remote server?',
-            hint: 'ssh-copy-id',
-            context: `$ ____________ user@server
-/usr/bin/ssh-copy-id: INFO: 1 key(s) installed`,
-            answer: 'ssh-copy-id',
-            alts: [],
-          },
-          {
-            q: 'What SSH flag creates a LOCAL port forward (tunnel)?',
-            hint: 'Capital L for Local.',
-            context: `$ ssh ___ 8080:internal.host:80 user@jumpserver
-# localhost:8080 now reaches internal.host:80`,
-            answer: '-L',
-            alts: ['ssh -L'],
-          },
-          {
-            q: 'What SSH flag creates a SOCKS5 proxy (dynamic forward)?',
-            hint: 'Capital D for Dynamic.',
-            context: `$ ssh ___ 9050 user@server
-# Use with proxychains for full network pivot`,
-            answer: '-D',
-            alts: ['ssh -D'],
-          },
-          {
-            q: 'What SSH flag specifies a non-standard port?',
-            hint: 'Lowercase -p for port.',
-            context: `$ ssh ___ 2222 user@host
-# Connect to SSH on port 2222`,
-            answer: '-p',
-            alts: ['ssh -p'],
-          },
+          { q: 'Generate SSH key pair', hint: 'ssh-keygen', context: 'john@kali:~$ ____________\nGenerating public/private key pair', answer: 'ssh-keygen', alts: [] },
+          { q: 'Recommended key type flag', hint: '-t ed25519', context: 'john@kali:~$ ssh-keygen ___ ed25519', answer: '-t', alts: [] },
+          { q: 'Copy SSH key to server', hint: 'ssh-copy-id', context: 'john@kali:~$ ____________ user@host\n1 key installed', answer: 'ssh-copy-id', alts: [] },
+          { q: 'SSH login to remote host', hint: 'ssh user@host', context: 'john@kali:~$ _____ user@host', answer: 'ssh', alts: [] },
+          { q: 'Specify non-standard SSH port (flag)', hint: '-p', context: 'john@kali:~$ ssh ___ 2222 user@host', answer: '-p', alts: [] },
+          { q: 'Use specific private key file (flag)', hint: '-i', context: 'john@kali:~$ ssh ___ key.pem user@host', answer: '-i', alts: [] },
+          { q: 'Local port forward flag', hint: '-L', context: 'john@kali:~$ ssh ___ 8080:localhost:80 user@host', answer: '-L', alts: [] },
+          { q: 'Remote port forward flag', hint: '-R', context: 'john@kali:~$ ssh ___ 8080:localhost:80 user@host', answer: '-R', alts: [] },
+          { q: 'Dynamic SOCKS5 proxy flag', hint: '-D', context: 'john@kali:~$ ssh ___ 9050 user@host', answer: '-D', alts: [] },
+          { q: 'Verbose SSH mode flag', hint: '-v', context: 'john@kali:~$ ssh ___ user@host\n* Connecting to...', answer: '-v', alts: [] },
+          { q: 'Forward SSH agent flag', hint: '-A', context: 'john@kali:~$ ssh ___ user@host', answer: '-A', alts: [] },
+          { q: 'Background SSH tunnel flag', hint: '-f', context: 'john@kali:~$ ssh -f -N -L 8080:localhost:80 user@host', answer: '-f', alts: [] },
+          { q: 'No remote command execution flag (tunnel only)', hint: '-N', context: 'john@kali:~$ ssh -f ___ -L 8080:host:80 user@host', answer: '-N', alts: [] },
+          { q: 'Disable host key checking option name', hint: 'StrictHostKeyChecking', context: 'john@kali:~$ ssh -o ______=no host', answer: 'StrictHostKeyChecking', alts: [] },
+          { q: 'Multiple verbose SSH flags', hint: '-vvv', context: 'john@kali:~$ ssh ___ user@host\n# maximum debug', answer: '-vvv', alts: [] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-scripting',
-    path: 'scripting',
-    num: 'CH 08',
-    title: 'Shell Scripting',
+    id: 'ch-scripting', path: 'scripting', num: 'CH 08', title: 'Shell Scripting',
     challenges: [
       {
-        id: 'c201',
-        name: 'Script Basics',
-        icon: '📜',
-        diff: 'medium',
-        xp: 120,
+        id: 'c201', name: 'Script Basics', icon: '📜', diff: 'medium', xp: 120,
         unlocks: ['c202'],
         desc: 'Write your first shell scripts.',
         tasks: [
-          {
-            q: 'What is the first line of a bash script called?',
-            hint: '"Shebang" line — hash + exclamation + /bin/bash.',
-            context: `_____________
-# Your script starts here
-echo "Hello World"`,
-            answer: '#!/bin/bash',
-            alts: ['#!/bin/bash', '#! /bin/bash'],
-          },
-          {
-            q: 'How do you assign a variable in bash? (no spaces!)',
-            hint: 'NAME=value — no spaces around the equals sign.',
-            context: `_________
-echo $NAME
-# Output: Alice`,
-            answer: 'NAME=Alice',
-            alts: ['NAME="Alice"', "NAME='Alice'"],
-          },
-          {
-            q: 'What syntax captures command output into a variable?',
-            hint: 'Dollar sign with parentheses.',
-            context: `TODAY=______date +%Y-%m-%d______
-echo $TODAY
-# Output: 2026-03-20`,
-            answer: '$()',
-            alts: ['$(date)', '`date`'],
-          },
-          {
-            q: 'What special variable holds the exit code of the last command?',
-            hint: 'Dollar sign + question mark.',
-            context: `ls /tmp
-echo $_
-# 0 = success, non-zero = error`,
-            answer: '$?',
-            alts: [],
-          },
-          {
-            q: 'What special variable holds the number of arguments passed to a script?',
-            hint: 'Dollar sign + hash.',
-            context: `./script.sh arg1 arg2 arg3
-echo $_ 
-# Output: 3`,
-            answer: '$#',
-            alts: [],
-          },
+          { q: 'Shebang line for bash scripts', hint: '#!/bin/bash', context: '#!/bin/bash\n# script starts here', answer: '#!/bin/bash', alts: ['#! /bin/bash'] },
+          { q: 'Assign a variable (no spaces)', hint: 'NAME=value', context: 'john@kali:~$ NAME=Alice\necho $NAME', answer: 'NAME=Alice', alts: [] },
+          { q: 'Access a variable value', hint: '$NAME', context: 'echo ____\nAlice', answer: '$NAME', alts: ['${NAME}'] },
+          { q: 'Command substitution syntax', hint: '$()', context: 'TODAY=____(date +%F)____', answer: '$()', alts: ['$(date)', '`date`'] },
+          { q: 'Variable holding last command exit code', hint: '$?', context: 'echo ____\n0', answer: '$?', alts: [] },
+          { q: 'Variable holding argument count', hint: '$#', context: 'echo ____\n2', answer: '$#', alts: [] },
+          { q: 'Variable holding first argument', hint: '$1', context: './script.sh hello\necho ____', answer: '$1', alts: [] },
+          { q: 'Variable holding all arguments', hint: '$@', context: 'for arg in ____; do echo $arg; done', answer: '$@', alts: [] },
+          { q: 'Variable holding script name', hint: '$0', context: 'echo ____\n./script.sh', answer: '$0', alts: [] },
+          { q: 'Make script executable', hint: 'chmod +x', context: '$ ______ script.sh', answer: 'chmod +x', alts: [] },
+          { q: 'Run script in current directory', hint: './script.sh', context: '$ ____________', answer: './script.sh', alts: [] },
+          { q: 'Debug script execution', hint: 'bash -x', context: '$ ______ script.sh\n+ echo hello', answer: 'bash -x', alts: [] },
+          { q: 'Read user input into variable', hint: 'read', context: '$ ____ name\nEnter name: John', answer: 'read', alts: [] },
+          { q: 'Export variable to child processes', hint: 'export', context: '$ ______ MYVAR=value\n# child scripts can see it', answer: 'export', alts: [] },
+          { q: 'Current script PID variable', hint: '$$', context: 'echo "My PID: ____"', answer: '$$', alts: [] },
         ]
       },
       {
-        id: 'c202',
-        name: 'Conditionals & Loops',
-        icon: '🔄',
-        diff: 'medium',
-        xp: 130,
+        id: 'c202', name: 'Conditionals & Loops', icon: '🔄', diff: 'medium', xp: 130,
         unlocks: ['c203'],
-        desc: 'Control flow with if statements and loops.',
+        desc: 'Control flow in scripts.',
         tasks: [
-          {
-            q: 'What test flag checks if a file EXISTS?',
-            hint: '-f for file.',
-            context: `if [ __ "/etc/passwd" ]; then
-  echo "File exists"
-fi`,
-            answer: '-f',
-            alts: ['[ -f', 'test -f'],
-          },
-          {
-            q: 'What test flag checks if a DIRECTORY exists?',
-            hint: '-d for directory.',
-            context: `if [ __ "/var/log" ]; then
-  echo "Directory exists"
-fi`,
-            answer: '-d',
-            alts: ['-d'],
-          },
-          {
-            q: 'Write a for loop that iterates over words: web01 web02 db01',
-            hint: 'for x in a b c; do ... done',
-            context: `_____ host in web01 web02 db01; do
-  echo "Pinging $host"
-done`,
-            answer: 'for',
-            alts: ['for host', 'for x'],
-          },
-          {
-            q: 'What keyword ends a while or for loop?',
-            hint: '"done" closes the do...done block.',
-            context: `while [ $i -lt 5 ]; do
-  echo $i; ((i++))
-____`,
-            answer: 'done',
-            alts: [],
-          },
-          {
-            q: 'What set option exits a script immediately on any error?',
-            hint: 'set -e — e for exit on error.',
-            context: `#!/bin/bash
-set ___
-# Any command failure = script stops`,
-            answer: 'set -e',
-            alts: ['-e', 'set -euo pipefail'],
-          },
+          { q: 'Test if file exists (flag)', hint: '-f', context: 'if [ -f file.txt ]; then echo exists; fi', answer: '-f', alts: [] },
+          { q: 'Test if directory exists (flag)', hint: '-d', context: 'if [ -d /var/log ]; then echo dir; fi', answer: '-d', alts: [] },
+          { q: 'String equality operator in bash', hint: '==', context: 'if [ "$A" == "$B" ]; then echo equal; fi', answer: '==', alts: [] },
+          { q: 'Numeric equality operator', hint: '-eq', context: 'if [ $x -eq 5 ]; then echo match; fi', answer: '-eq', alts: [] },
+          { q: 'Numeric greater than operator', hint: '-gt', context: 'if [ $x -gt 10 ]; then echo big; fi', answer: '-gt', alts: [] },
+          { q: 'Numeric less than operator', hint: '-lt', context: 'if [ $x -lt 10 ]; then echo small; fi', answer: '-lt', alts: [] },
+          { q: 'Keyword to start if statement', hint: 'if', context: '___ [ $x -eq 1 ]; then echo yes; fi', answer: 'if', alts: [] },
+          { q: 'Keyword for else-if branch', hint: 'elif', context: 'if [ $x -eq 1 ]; then echo one\n____ [ $x -eq 2 ]; then echo two', answer: 'elif', alts: [] },
+          { q: 'Keyword to end if block', hint: 'fi', context: 'if [ $x -eq 1 ]; then echo yes\n__', answer: 'fi', alts: [] },
+          { q: 'Keyword to start for loop', hint: 'for', context: '___ i in {1..5}; do echo $i; done', answer: 'for', alts: [] },
+          { q: 'Keyword to start while loop', hint: 'while', context: '_____ [ $x -lt 10 ]; do x=$((x+1)); done', answer: 'while', alts: [] },
+          { q: 'Keyword to end any loop', hint: 'done', context: 'for i in *; do echo $i;\n____', answer: 'done', alts: [] },
+          { q: 'Exit script on any error (set option)', hint: 'set -e', context: 'set ___\n# script exits on first error', answer: '-e', alts: ['set -e'] },
+          { q: 'Treat unset variables as errors (set option)', hint: 'set -u', context: 'set ___\n# unset var triggers error', answer: '-u', alts: ['set -u'] },
+          { q: 'Check if string is empty (flag)', hint: '-z', context: 'if [ -z "$VAR" ]; then echo empty; fi', answer: '-z', alts: [] },
         ]
       },
       {
-        id: 'c203',
-        name: 'Text Processing',
-        icon: '🔤',
-        diff: 'hard',
-        xp: 150,
+        id: 'c203', name: 'Text Processing', icon: '🔤', diff: 'hard', xp: 150,
         unlocks: ['c701'],
-        desc: 'Master sed, awk and text manipulation.',
+        desc: 'sed, awk and text processing.',
         tasks: [
-          {
-            q: 'What sed command replaces ALL occurrences of "http" with "https"?',
-            hint: "s/old/new/g — g flag for global.",
-            context: `$ echo "http://site.com" | sed _______________
-https://site.com`,
-            answer: "sed 's/http/https/g'",
-            alts: ["s/http/https/g", "'s/http/https/g'"],
-          },
-          {
-            q: 'What flag makes sed edit a file IN-PLACE?',
-            hint: '-i for in-place.',
-            context: `$ sed __ 's/old/new/g' config.txt
-# File is modified directly`,
-            answer: '-i',
-            alts: ['sed -i'],
-          },
-          {
-            q: 'What awk command prints the FIRST field of each line?',
-            hint: '{print $1} — $1 is field 1.',
-            context: `$ echo "root x 0 0" | awk '{print __}'
-root`,
-            answer: '$1',
-            alts: ["{print $1}", 'awk {print $1}'],
-          },
-          {
-            q: 'What awk flag sets the field delimiter to colon (:)?',
-            hint: '-F for Field separator.',
-            context: `$ awk __ ':' '{print $1}' /etc/passwd
-root
-alice`,
-            answer: '-F:',
-            alts: ['-F :', '-F'],
-          },
-          {
-            q: 'What command removes duplicate lines (input must be sorted first)?',
-            hint: 'unique — shortened.',
-            context: `$ sort file.txt | ____
-apple
-banana
-cherry`,
-            answer: 'uniq',
-            alts: [],
-          },
+          { q: 'Replace globally with sed', hint: 's/old/new/g', context: '$ sed "s/http/https/g" file\nhttps://site.com', answer: "s/http/https/g", alts: [] },
+          { q: 'Sed in-place edit flag', hint: '-i', context: '$ sed -i "s/foo/bar/" file\n# file modified directly', answer: '-i', alts: [] },
+          { q: 'Awk print first field', hint: '$1', context: '$ awk \'{print $1}\' file\nfirstword', answer: '$1', alts: [] },
+          { q: 'Awk field separator flag', hint: '-F', context: '$ awk -F: \'{print $1}\' /etc/passwd', answer: '-F:', alts: ['-F'] },
+          { q: 'Remove duplicate lines command', hint: 'uniq', context: '$ sort file | ____\napple\nbanana', answer: 'uniq', alts: [] },
+          { q: 'Sort lines alphabetically', hint: 'sort', context: '$ ____ file.txt\naaa bbb ccc', answer: 'sort', alts: [] },
+          { q: 'Count lines in file', hint: 'wc -l', context: '$ wc -l file.txt\n42 file.txt', answer: 'wc -l', alts: [] },
+          { q: 'Count words in file', hint: 'wc -w', context: '$ wc -w file.txt\n200 file.txt', answer: 'wc -w', alts: [] },
+          { q: 'Cut first field with delimiter', hint: 'cut -d', context: '$ cut -d: -f1 /etc/passwd\nroot', answer: 'cut', alts: [] },
+          { q: 'Translate characters command', hint: 'tr', context: '$ echo "hello" | tr a-z A-Z\nHELLO', answer: 'tr', alts: [] },
+          { q: 'Grep invert match flag', hint: '-v', context: '$ grep -v debug file.log\n# lines without debug', answer: '-v', alts: [] },
+          { q: 'Grep show line numbers flag', hint: '-n', context: '$ grep -n error file.log\n12:error here', answer: '-n', alts: [] },
+          { q: 'Grep recursive flag', hint: '-r', context: '$ grep -r TODO ./', answer: '-r', alts: [] },
+          { q: 'Grep extended regex flag', hint: '-E', context: '$ grep -E "foo|bar" file\n# matches foo or bar', answer: '-E', alts: [] },
+          { q: 'Sort numerically (flag)', hint: '-n', context: '$ sort ___ numbers.txt\n1 2 3 10', answer: '-n', alts: ['sort -n'] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-security',
-    path: 'security',
-    num: 'CH 09',
-    title: 'Security',
+    id: 'ch-security', path: 'security', num: 'CH 09', title: 'Security',
     challenges: [
       {
-        id: 'c301',
-        name: 'Firewall with ufw',
-        icon: '🛡️',
-        diff: 'hard',
-        xp: 150,
+        id: 'c301', name: 'Firewall with ufw', icon: '🛡️', diff: 'hard', xp: 150,
         unlocks: ['c302'],
-        desc: 'Configure the Linux firewall with ufw.',
+        desc: 'Configure firewall rules using ufw.',
         tasks: [
-          {
-            q: 'What command enables the ufw firewall?',
-            hint: 'ufw enable.',
-            context: `$ ufw ______
-Firewall is active and enabled on system startup`,
-            answer: 'ufw enable',
-            alts: ['enable'],
-          },
-          {
-            q: 'What command allows SSH through the firewall?',
-            hint: 'ufw allow + service name.',
-            context: `$ ufw _____ ssh
-Rule added
-Rule added (v6)`,
-            answer: 'ufw allow ssh',
-            alts: ['allow ssh', 'ufw allow 22'],
-          },
-          {
-            q: 'What ufw command blocks all incoming connections by default?',
-            hint: 'ufw default deny incoming.',
-            context: `$ ufw default ____ incoming
-Default incoming policy changed to 'deny'`,
-            answer: 'deny',
-            alts: ['ufw default deny', 'default deny incoming'],
-          },
-          {
-            q: 'What command shows all current ufw rules?',
-            hint: 'ufw status verbose.',
-            context: `$ ufw ______ verbose
-Status: active
-To      Action  From
-22/tcp  ALLOW   Anywhere`,
-            answer: 'ufw status',
-            alts: ['status', 'ufw status verbose'],
-          },
+          { q: 'Enable the ufw firewall', hint: 'ufw enable', context: '$ sudo ufw ____\nFirewall active', answer: 'enable', alts: [] },
+          { q: 'Disable the ufw firewall', hint: 'ufw disable', context: '$ sudo ufw ____\nFirewall inactive', answer: 'disable', alts: [] },
+          { q: 'Allow SSH through ufw', hint: 'allow ssh', context: '$ sudo ufw _____ ssh\nRule added', answer: 'allow', alts: [] },
+          { q: 'Allow HTTP (port 80)', hint: '80/tcp', context: '$ sudo ufw allow ____', answer: '80/tcp', alts: ['80'] },
+          { q: 'Deny a specific port', hint: 'deny', context: '$ sudo ufw ____ 23\nRule added', answer: 'deny', alts: [] },
+          { q: 'Default deny incoming', hint: 'default deny incoming', context: '$ sudo ufw default ____ incoming', answer: 'deny', alts: [] },
+          { q: 'Default allow outgoing', hint: 'default allow outgoing', context: '$ sudo ufw default ____ outgoing', answer: 'allow', alts: [] },
+          { q: 'Show firewall status', hint: 'status', context: '$ sudo ufw ______\nStatus: active', answer: 'status', alts: [] },
+          { q: 'Show verbose firewall status', hint: 'status verbose', context: '$ sudo ufw ______ verbose\nTo   Action  From', answer: 'status', alts: [] },
+          { q: 'Delete an existing rule', hint: 'delete', context: '$ sudo ufw ______ allow 80', answer: 'delete', alts: [] },
+          { q: 'Show numbered rules', hint: 'status numbered', context: '$ sudo ufw status ______', answer: 'numbered', alts: [] },
+          { q: 'Reload firewall rules', hint: 'reload', context: '$ sudo ufw ______', answer: 'reload', alts: [] },
+          { q: 'Reset all ufw rules', hint: 'reset', context: '$ sudo ufw ______\n# all rules removed', answer: 'reset', alts: [] },
+          { q: 'Allow from specific IP', hint: 'from', context: '$ sudo ufw allow ____ 192.168.1.10', answer: 'from', alts: [] },
+          { q: 'Enable ufw logging', hint: 'logging', context: '$ sudo ufw _______ on', answer: 'logging', alts: [] },
         ]
       },
       {
-        id: 'c302',
-        name: 'SSH Hardening',
-        icon: '🔒',
-        diff: 'hard',
-        xp: 160,
+        id: 'c302', name: 'SSH Hardening', icon: '🔒', diff: 'hard', xp: 160,
         unlocks: ['c303'],
-        desc: 'Harden SSH configuration against attacks.',
+        desc: 'Secure SSH configurations.',
         tasks: [
-          {
-            q: 'What sshd_config directive disables root login?',
-            hint: 'PermitRootLogin no.',
-            context: `# /etc/ssh/sshd_config
-_______________ no
-# Never allow direct root SSH access`,
-            answer: 'PermitRootLogin no',
-            alts: ['PermitRootLogin', 'no'],
-          },
-          {
-            q: 'What directive disables password auth (keys only)?',
-            hint: 'PasswordAuthentication no.',
-            context: `# /etc/ssh/sshd_config
-_____________________ no
-# Only SSH keys allowed`,
-            answer: 'PasswordAuthentication no',
-            alts: ['PasswordAuthentication', 'PasswordAuthentication no'],
-          },
-          {
-            q: 'What command TESTS your sshd_config for syntax errors?',
-            hint: 'sshd -t (t = test).',
-            context: `$ sudo sshd __
-# If silent = no errors. ALWAYS test before reload!`,
-            answer: 'sshd -t',
-            alts: ['-t', 'sudo sshd -t'],
-          },
-          {
-            q: 'What command reloads SSH after config changes?',
-            hint: 'systemctl reload sshd.',
-            context: `$ sudo systemctl ______ sshd
-# Applies new config without disconnecting sessions`,
-            answer: 'systemctl reload sshd',
-            alts: ['reload', 'systemctl reload'],
-          },
+          { q: 'SSH server config file path', hint: '/etc/ssh/sshd_config', context: '$ sudo vim ______________________', answer: '/etc/ssh/sshd_config', alts: ['sshd_config'] },
+          { q: 'Directive to disable root login', hint: 'PermitRootLogin no', context: '/etc/ssh/sshd_config\n_______________ ___', answer: 'PermitRootLogin no', alts: ['PermitRootLogin'] },
+          { q: 'Directive to disable password auth', hint: 'PasswordAuthentication no', context: '/etc/ssh/sshd_config\n_____________________ ___', answer: 'PasswordAuthentication no', alts: ['PasswordAuthentication'] },
+          { q: 'Directive to change SSH port', hint: 'Port 2222', context: '/etc/ssh/sshd_config\n____ 2222', answer: 'Port 2222', alts: ['Port'] },
+          { q: 'Directive to limit login attempts', hint: 'MaxAuthTries', context: '/etc/ssh/sshd_config\nMaxAuthTries ___', answer: 'MaxAuthTries 3', alts: ['MaxAuthTries'] },
+          { q: 'Directive to allow specific users only', hint: 'AllowUsers', context: '/etc/ssh/sshd_config\n_________ alice bob', answer: 'AllowUsers alice bob', alts: ['AllowUsers'] },
+          { q: 'Directive to disable X11 forwarding', hint: 'X11Forwarding no', context: '/etc/ssh/sshd_config\n______________ ___', answer: 'X11Forwarding no', alts: ['X11Forwarding'] },
+          { q: 'Directive to disable empty passwords', hint: 'PermitEmptyPasswords no', context: '/etc/ssh/sshd_config\n____________________ ___', answer: 'PermitEmptyPasswords no', alts: ['PermitEmptyPasswords'] },
+          { q: 'Test sshd config syntax (flag)', hint: '-t', context: '$ sudo sshd __\n# silent = no errors', answer: '-t', alts: ['sshd -t'] },
+          { q: 'Restart SSH service', hint: 'systemctl restart', context: '$ systemctl ______ sshd', answer: 'restart', alts: ['systemctl restart sshd'] },
+          { q: 'Reload SSH config without disconnect', hint: 'systemctl reload', context: '$ systemctl ______ sshd', answer: 'reload', alts: [] },
+          { q: 'Check SSH service status', hint: 'systemctl status', context: '$ systemctl ______ sshd', answer: 'status', alts: [] },
+          { q: 'View SSH auth log file path', hint: '/var/log/auth.log', context: '$ cat __________', answer: '/var/log/auth.log', alts: [] },
+          { q: 'Recommended SSH key type', hint: 'ed25519', context: '$ ssh-keygen -t _______\n# most secure', answer: 'ed25519', alts: [] },
+          { q: 'Permission for ~/.ssh directory', hint: '700', context: '$ chmod ___ ~/.ssh/', answer: '700', alts: [] },
         ]
       },
       {
-        id: 'c303',
-        name: 'Security Auditing',
-        icon: '🔎',
-        diff: 'expert',
-        xp: 200,
+        id: 'c303', name: 'Security Auditing', icon: '🔎', diff: 'expert', xp: 200,
         unlocks: ['c401'],
-        desc: 'Audit your system for security vulnerabilities.',
+        desc: 'Audit system security.',
         tasks: [
-          {
-            q: 'What command runs a full system security audit (Kali/Linux)?',
-            hint: 'lynis audit system.',
-            context: `$ _____ audit system
-[ Lynis 3.0.8 ]
-...
-Hardening index : 67 [#############      ]`,
-            answer: 'lynis audit system',
-            alts: ['lynis'],
-          },
-          {
-            q: 'What command scans for rootkits?',
-            hint: 'rkhunter --check.',
-            context: `$ _______ --check
-[ Rootkit Hunter version 1.4.6 ]
-Checking for rootkits...`,
-            answer: 'rkhunter --check',
-            alts: ['rkhunter'],
-          },
-          {
-            q: 'What command finds files with NO owner (orphaned files)?',
-            hint: 'find / -nouser',
-            context: `$ find / _______ 2>/dev/null
-/opt/unknown_binary
-/tmp/suspicious_file`,
-            answer: 'find / -nouser',
-            alts: ['-nouser'],
-          },
-          {
-            q: 'What command shows failed login attempts?',
-            hint: '"last" + b for "bad" logins.',
-            context: `$ _____
-root     ssh:notty  45.33.32.156  Fri Mar 20 02:11 - 02:11  (00:00)
-root     ssh:notty  45.33.32.156  Fri Mar 20 02:11 - 02:11  (00:00)`,
-            answer: 'lastb',
-            alts: [],
-          },
+          { q: 'Run Lynis security audit', hint: 'lynis audit system', context: '$ _____ audit system\nHardening index: 67', answer: 'lynis', alts: [] },
+          { q: 'Scan for rootkits', hint: 'rkhunter --check', context: '$ _______ --check\n[+] Rootkit check', answer: 'rkhunter', alts: [] },
+          { q: 'Find files with no owner (flag)', hint: '-nouser', context: '$ find / _______ 2>/dev/null', answer: '-nouser', alts: [] },
+          { q: 'Find files with no group (flag)', hint: '-nogroup', context: '$ find / _________ 2>/dev/null', answer: '-nogroup', alts: [] },
+          { q: 'Check failed logins', hint: 'lastb', context: '$ ____\nroot pts/0 192.168.1.10', answer: 'lastb', alts: [] },
+          { q: 'Check successful login history', hint: 'last', context: '$ ____\njohn pts/0 Fri Mar 20', answer: 'last', alts: [] },
+          { q: 'Check open listening ports', hint: 'ss -tulnp', context: '$ ss ______\nLISTEN 0 128 :22', answer: '-tulnp', alts: [] },
+          { q: 'List running services', hint: 'systemctl list-units', context: '$ systemctl ______\nUNIT LOAD ACTIVE', answer: 'list-units', alts: [] },
+          { q: 'Find SUID files (perm flag)', hint: '-perm -4000', context: '$ find / __________ 2>/dev/null', answer: '-perm -4000', alts: [] },
+          { q: 'Find world-writable files (perm)', hint: '-perm -002', context: '$ find / __________ -type f 2>/dev/null', answer: '-perm -002', alts: [] },
+          { q: 'List cron jobs', hint: 'crontab -l', context: '$ ______\n*/5 * * * * /home/john/backup.sh', answer: 'crontab -l', alts: [] },
+          { q: 'Check environment variables', hint: 'env', context: '$ ____\nPATH=/usr/bin', answer: 'env', alts: [] },
+          { q: 'Check sudo permissions', hint: 'sudo -l', context: '$ ____\nUser john may run', answer: 'sudo -l', alts: [] },
+          { q: 'List installed packages', hint: 'dpkg -l', context: '$ ____\nii  bash 5.1', answer: 'dpkg -l', alts: [] },
+          { q: 'Check kernel version for exploits', hint: 'uname -a', context: '$ ____\nLinux kali 5.15.0 x86_64', answer: 'uname -a', alts: [] },
         ]
       },
     ]
   },
 
-  // ══════════════════════════════════════════════
   {
-    id: 'ch-sysadmin',
-    path: 'basics',
-    num: 'CH 10',
-    title: 'System Admin',
+    id: 'ch-sysadmin', path: 'basics', num: 'CH 10', title: 'System Admin',
     challenges: [
       {
-        id: 'c401',
-        name: 'Disk & Services',
-        icon: '💾',
-        diff: 'medium',
-        xp: 120,
+        id: 'c401', name: 'Disk & Services', icon: '💾', diff: 'medium', xp: 120,
         unlocks: ['c402'],
         desc: 'Manage disk space and systemd services.',
         tasks: [
-          {
-            q: 'What command shows disk usage in human-readable format?',
-            hint: 'df -h — disk free, human readable.',
-            context: `$ df __
-Filesystem      Size  Used Avail Use%
-/dev/sda1        50G   22G   26G  46%`,
-            answer: 'df -h',
-            alts: ['-h', 'df'],
-          },
-          {
-            q: 'What command shows the total size of a directory?',
-            hint: 'du -sh [dir] — disk usage, summary, human.',
-            context: `$ du ___ /var/log
-2.3G    /var/log`,
-            answer: 'du -sh',
-            alts: ['-sh', 'du -sh /var/log'],
-          },
-          {
-            q: 'What command checks the status of a systemd service?',
-            hint: 'systemctl status [service].',
-            context: `$ systemctl ______ nginx
-● nginx.service - A high performance web server
-   Active: active (running) since...`,
-            answer: 'systemctl status',
-            alts: ['status', 'systemctl status nginx'],
-          },
-          {
-            q: 'What command enables a service to start automatically at boot?',
-            hint: 'systemctl enable [service].',
-            context: `$ systemctl ______ nginx
-Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service`,
-            answer: 'systemctl enable',
-            alts: ['enable'],
-          },
-          {
-            q: 'What command lists all FAILED systemd units?',
-            hint: 'systemctl list-units --failed.',
-            context: `$ systemctl list-units ________
-● mysql.service  failed
-● redis.service  failed`,
-            answer: '--failed',
-            alts: ['systemctl list-units --failed'],
-          },
+          { q: 'Show disk usage human readable (flag)', hint: 'df -h', context: '$ df __\nFilesystem Size Used Avail', answer: '-h', alts: ['df -h'] },
+          { q: 'Show inode usage (df flag)', hint: 'df -i', context: '$ df __\nFilesystem Inodes IUsed IFree', answer: '-i', alts: [] },
+          { q: 'Show size of directory (du flags)', hint: 'du -sh', context: '$ du ___ /var/log\n12M /var/log', answer: '-sh', alts: [] },
+          { q: 'Sort disk usage largest first (pipe command)', hint: 'sort -hr', context: '$ du -sh * | ______\n50M log', answer: 'sort -hr', alts: [] },
+          { q: 'Check service status', hint: 'systemctl status', context: '$ systemctl ______ nginx\n● nginx.service - active', answer: 'status', alts: [] },
+          { q: 'Start a service', hint: 'systemctl start', context: '$ systemctl ______ nginx', answer: 'start', alts: [] },
+          { q: 'Stop a service', hint: 'systemctl stop', context: '$ systemctl ______ nginx', answer: 'stop', alts: [] },
+          { q: 'Restart a service', hint: 'systemctl restart', context: '$ systemctl ______ nginx', answer: 'restart', alts: [] },
+          { q: 'Enable service at boot', hint: 'systemctl enable', context: '$ systemctl ______ nginx', answer: 'enable', alts: [] },
+          { q: 'Disable service at boot', hint: 'systemctl disable', context: '$ systemctl ______ nginx', answer: 'disable', alts: [] },
+          { q: 'Reload service config without restart', hint: 'systemctl reload', context: '$ systemctl ______ nginx', answer: 'reload', alts: [] },
+          { q: 'List failed services', hint: '--failed', context: '$ systemctl list-units ________\n● nginx.service failed', answer: '--failed', alts: [] },
+          { q: 'List all active units', hint: 'list-units', context: '$ systemctl ______', answer: 'list-units', alts: [] },
+          { q: 'Quick check if service is active', hint: 'is-active', context: '$ systemctl _________ nginx\nactive', answer: 'is-active', alts: [] },
+          { q: 'Reload systemd after editing unit files', hint: 'daemon-reload', context: '$ systemctl _____________\n# required after .service edits', answer: 'daemon-reload', alts: [] },
         ]
       },
       {
-        id: 'c402',
-        name: 'Cron Jobs',
-        icon: '⏰',
-        diff: 'hard',
-        xp: 140,
+        id: 'c402', name: 'Cron Jobs', icon: '⏰', diff: 'hard', xp: 140,
         unlocks: ['c501'],
         desc: 'Schedule automated tasks with cron.',
         tasks: [
-          {
-            q: 'What command opens your personal crontab for editing?',
-            hint: 'crontab -e.',
-            context: `$ crontab __
-# Opens editor with your scheduled jobs`,
-            answer: 'crontab -e',
-            alts: ['-e'],
-          },
-          {
-            q: 'What command lists your current cron jobs?',
-            hint: 'crontab -l.',
-            context: `$ crontab __
-*/5 * * * * /usr/bin/backup.sh
-0 2 * * * /usr/bin/cleanup.sh`,
-            answer: 'crontab -l',
-            alts: ['-l'],
-          },
-          {
-            q: 'In cron syntax "*/5 * * * *" — what does */5 mean?',
-            hint: 'Every 5 minutes.',
-            context: `# Cron: min  hour  day  month  weekday
-# */5  means every ___ minutes`,
-            answer: 'every 5 minutes',
-            alts: ['every 5', '5 minutes', 'every five minutes'],
-          },
-          {
-            q: 'What cron shorthand runs a job ONCE at system boot?',
-            hint: '@reboot',
-            context: `_______ /opt/startup_script.sh
-# Runs once when the system boots`,
-            answer: '@reboot',
-            alts: [],
-          },
+          { q: 'Open crontab editor', hint: 'crontab -e', context: 'john@kali:~$ crontab __\n# editor opens', answer: '-e', alts: [] },
+          { q: 'List cron jobs', hint: 'crontab -l', context: 'john@kali:~$ crontab __\n*/5 * * * *', answer: '-l', alts: [] },
+          { q: 'Remove all cron jobs', hint: 'crontab -r', context: 'john@kali:~$ crontab __', answer: '-r', alts: [] },
+          { q: 'Cron syntax: run every minute', hint: '* * * * *', context: '___ * * * * echo "Hello"', answer: '* * * * *', alts: [] },
+          { q: 'Cron syntax: every 5 minutes', hint: '*/5', context: '___ * * * * /healthcheck.sh', answer: '*/5', alts: [] },
+          { q: 'Cron syntax: daily at midnight', hint: '0 0 * * *', context: '_____ /usr/bin/backup.sh', answer: '0 0 * * *', alts: [] },
+          { q: 'Cron syntax: every Sunday', hint: '0 0 * * 0', context: '_________ /weekly.sh', answer: '0 0 * * 0', alts: [] },
+          { q: 'Cron syntax: once a month', hint: '0 0 1 * *', context: '_________ /monthly.sh', answer: '0 0 1 * *', alts: [] },
+          { q: 'Cron shorthand for run at reboot', hint: '@reboot', context: '_______ /usr/bin/startup.sh', answer: '@reboot', alts: [] },
+          { q: 'Cron log file location', hint: '/var/log/syslog', context: 'sudo tail -f _______________', answer: '/var/log/syslog', alts: [] },
+          { q: 'Cron service name', hint: 'cron', context: '$ systemctl status ____', answer: 'cron', alts: [] },
+          { q: 'System-wide crontab file path', hint: '/etc/crontab', context: 'sudo nano ____________', answer: '/etc/crontab', alts: [] },
+          { q: 'System cron drop-in directory', hint: '/etc/cron.d', context: 'ls /etc/cron.d\napt sysstat', answer: '/etc/cron.d', alts: [] },
+          { q: 'Cron shorthand for daily', hint: '@daily', context: '______ /usr/bin/daily.sh', answer: '@daily', alts: [] },
+          { q: 'Cron shorthand for weekly', hint: '@weekly', context: '_______ /usr/bin/weekly.sh', answer: '@weekly', alts: [] },
         ]
       },
       {
-        id: 'c501',
-        name: 'Logs & Monitoring',
-        icon: '📊',
-        diff: 'hard',
-        xp: 150,
+        id: 'c501', name: 'Logs & Monitoring', icon: '📊', diff: 'hard', xp: 150,
         unlocks: ['c601'],
         desc: 'Read system logs and monitor performance.',
         tasks: [
-          {
-            q: 'What command follows journal logs in real-time?',
-            hint: 'journalctl -f.',
-            context: `$ journalctl __
--- Logs begin at... --
-Mar 20 14:32 systemd[1]: Started Session 5`,
-            answer: 'journalctl -f',
-            alts: ['-f', 'journalctl'],
-          },
-          {
-            q: 'What journalctl flag shows logs for a specific service only?',
-            hint: '-u for unit.',
-            context: `$ journalctl __ nginx
--- Logs for nginx.service --
-Mar 20 14:00 nginx[1234]: Starting nginx...`,
-            answer: '-u',
-            alts: ['-u nginx', 'journalctl -u'],
-          },
-          {
-            q: 'What command shows memory and swap usage?',
-            hint: 'free -h.',
-            context: `$ free __
-              total   used   free
-Mem:           15Gi   4.2Gi  10Gi
-Swap:           2Gi   128Mi   1.8Gi`,
-            answer: 'free -h',
-            alts: ['free', '-h'],
-          },
-          {
-            q: 'What command shows CPU and memory of top processes interactively?',
-            hint: 'A 3-letter command — enhanced version is htop.',
-            context: `# Real-time process view with CPU/memory stats`,
-            answer: 'top',
-            alts: ['htop'],
-          },
+          { q: 'Follow logs real-time (journalctl flag)', hint: '-f', context: '$ journalctl __\n(streaming...)', answer: '-f', alts: [] },
+          { q: 'Logs for specific service (flag)', hint: '-u', context: '$ journalctl __ nginx', answer: '-u', alts: [] },
+          { q: 'Show last 20 log entries (flag)', hint: '-n', context: '$ journalctl ___ 20', answer: '-n', alts: [] },
+          { q: 'Show logs since boot (flag)', hint: '-b', context: '$ journalctl __\n# from last boot', answer: '-b', alts: [] },
+          { q: 'Show memory usage human readable', hint: 'free -h', context: '$ free __\nMem: 16G', answer: '-h', alts: ['free -h'] },
+          { q: 'Interactive CPU/process monitor', hint: 'top', context: '$ ____\nTasks: 123 total', answer: 'top', alts: ['htop'] },
+          { q: 'Disk IO monitor tool', hint: 'iotop', context: '$ ____\n# disk IO by process', answer: 'iotop', alts: [] },
+          { q: 'Show process tree', hint: 'pstree', context: '$ ______\nsystemd-+-sshd', answer: 'pstree', alts: [] },
+          { q: 'Check system uptime', hint: 'uptime', context: '$ ______\n14:32 up 3 days', answer: 'uptime', alts: [] },
+          { q: 'View traditional syslog file', hint: '/var/log/syslog', context: '$ cat _______________', answer: '/var/log/syslog', alts: [] },
+          { q: 'View authentication log file', hint: '/var/log/auth.log', context: '$ cat ______________', answer: '/var/log/auth.log', alts: [] },
+          { q: 'Monitor file changes live (tail flag)', hint: '-f', context: '$ tail __ /var/log/nginx/error.log', answer: '-f', alts: [] },
+          { q: 'List all open files command', hint: 'lsof', context: '$ ____\nCOMMAND PID USER FD', answer: 'lsof', alts: [] },
+          { q: 'Show top memory processes', hint: 'ps aux --sort=-%mem', context: '$ ____\nUSER PID %MEM COMMAND', answer: 'ps aux', alts: ['ps aux --sort=-%mem'] },
+          { q: 'Show kernel ring buffer messages', hint: 'dmesg', context: '$ _____\n[0.000000] Linux version', answer: 'dmesg', alts: [] },
         ]
       },
       {
-        id: 'c601',
-        name: 'Packages & Updates',
-        icon: '📦',
-        diff: 'easy',
-        xp: 100,
+        id: 'c601', name: 'Packages & Updates', icon: '📦', diff: 'easy', xp: 100,
         unlocks: ['c701'],
-        desc: 'Manage software packages on Debian/Kali.',
+        desc: 'Manage software packages.',
         tasks: [
-          {
-            q: 'What command refreshes the package index?',
-            hint: 'apt update.',
-            context: `$ sudo apt ______
-Get:1 http://kali.org kali-rolling InRelease
-Reading package lists... Done`,
-            answer: 'apt update',
-            alts: ['update'],
-          },
-          {
-            q: 'What command installs a package without asking for confirmation?',
-            hint: 'apt install with -y flag.',
-            context: `$ sudo apt install __ nmap
-# -y answers yes to all prompts`,
-            answer: 'apt install -y',
-            alts: ['-y', 'apt install nmap -y'],
-          },
-          {
-            q: 'What command removes a package AND its config files?',
-            hint: 'apt purge (stronger than remove).',
-            context: `$ sudo apt _____ nginx
-Removing nginx ...
-Purging configuration files...`,
-            answer: 'apt purge',
-            alts: ['purge'],
-          },
-          {
-            q: 'What command removes unused dependency packages?',
-            hint: 'apt autoremove.',
-            context: `$ sudo apt __________
-The following packages will be REMOVED:
-  libssl1.0.0 (not needed anymore)`,
-            answer: 'apt autoremove',
-            alts: ['autoremove'],
-          },
+          { q: 'Update package list', hint: 'apt update', context: '$ sudo apt ______\nGet:1 kali-rolling InRelease', answer: 'update', alts: [] },
+          { q: 'Upgrade all packages', hint: 'apt upgrade', context: '$ sudo apt ______\n45 packages upgraded', answer: 'upgrade', alts: [] },
+          { q: 'Install a package', hint: 'apt install', context: '$ sudo apt ______ nmap', answer: 'install', alts: [] },
+          { q: 'Install without prompt (flag)', hint: '-y', context: '$ apt install __ nmap\n# no yes/no prompt', answer: '-y', alts: [] },
+          { q: 'Remove a package', hint: 'apt remove', context: '$ apt ______ nginx', answer: 'remove', alts: [] },
+          { q: 'Remove package with config files', hint: 'apt purge', context: '$ apt _____ nginx\n# config removed too', answer: 'purge', alts: [] },
+          { q: 'Remove unused dependencies', hint: 'apt autoremove', context: '$ apt __________\n# cleans orphaned packages', answer: 'autoremove', alts: [] },
+          { q: 'Search for a package', hint: 'apt search', context: '$ apt ______ nmap', answer: 'search', alts: [] },
+          { q: 'Show package info', hint: 'apt show', context: '$ apt ____ nmap\nPackage: nmap', answer: 'show', alts: [] },
+          { q: 'List installed packages', hint: 'dpkg -l', context: '$ ____\nii  nmap  7.94', answer: 'dpkg -l', alts: [] },
+          { q: 'Install local .deb file (dpkg flag)', hint: 'dpkg -i', context: '$ ____ file.deb\n# installs local package', answer: 'dpkg -i', alts: [] },
+          { q: 'Fix broken packages (apt flag)', hint: '--fix-broken', context: '$ sudo apt ____________ install', answer: '--fix-broken', alts: [] },
+          { q: 'Clean apt cache', hint: 'apt clean', context: '$ sudo apt ____\n# removes cached .deb files', answer: 'clean', alts: [] },
+          { q: 'List upgradable packages', hint: 'apt list --upgradable', context: '$ sudo apt ____', answer: 'list --upgradable', alts: [] },
+          { q: 'Full upgrade (handle deps changes)', hint: 'apt full-upgrade', context: '$ sudo apt ____________', answer: 'full-upgrade', alts: [] },
         ]
       },
       {
-        id: 'c701',
-        name: 'Master Challenge',
-        icon: '🏆',
-        diff: 'expert',
-        xp: 300,
+        id: 'c701', name: 'Master Challenge', icon: '🏆', diff: 'expert', xp: 300,
         unlocks: [],
-        desc: 'The ultimate challenge — prove you have mastered Linux fundamentals from basics to security.',
+        desc: 'The ultimate challenge — prove you have mastered Linux from basics to security.',
         tasks: [
-          {
-            q: 'What one-liner shows the top 10 largest files on the entire system?',
-            hint: 'find / -type f -printf then sort -rn | head -10',
-            context: `$ find / -type f -printf '%s %p\\n' 2>/dev/null | _______ | head -10
-4294967296 /var/lib/mysql/ibdata1
-2147483648 /home/alice/backup.tar.gz`,
-            answer: 'sort -rn',
-            alts: ['| sort -rn', 'sort -rn | head'],
-          },
-          {
-            q: 'What command extracts all IP addresses from a log file using regex?',
-            hint: 'grep -oE with the IP pattern.',
-            context: `$ grep _____ '([0-9]{1,3}\\.){3}[0-9]{1,3}' access.log
-192.168.1.50
-45.33.32.156`,
-            answer: 'grep -oE',
-            alts: ['-oE'],
-          },
-          {
-            q: 'What is the strict bash script mode that catches all errors?',
-            hint: 'set with three flags: -e -u -o pipefail combined.',
-            context: `#!/bin/bash
-set _______________
-# Exits on error, unset vars, and pipe failures`,
-            answer: 'set -euo pipefail',
-            alts: ['-euo pipefail', 'set -e -u -o pipefail'],
-          },
-          {
-            q: 'What awk one-liner counts unique IPs in a web access log?',
-            hint: "awk '{count[$1]++} END {for(ip in count) print count[ip], ip}'",
-            context: `$ awk '____________' /var/log/nginx/access.log | sort -rn
-1423 192.168.1.100
-  89 45.33.32.156`,
-            answer: '{count[$1]++} END {for(ip in count) print count[ip], ip}',
-            alts: ['count[$1]++', 'awk count'],
-          },
-          {
-            q: 'What command generates a strong random password using openssl?',
-            hint: 'openssl rand -base64 24',
-            context: `$ openssl rand _______ 24
-K8mXpQ9NvL3RjT2wYcZ6aF5bH1dE0s==`,
-            answer: 'openssl rand -base64 24',
-            alts: ['-base64', '-base64 24'],
-          },
+          { q: 'One-liner: top 10 largest files on system', hint: 'find / -type f -printf then sort -rn | head', context: '$ find / -type f -printf \'%s %p\\n\' 2>/dev/null | _______ | head -10', answer: 'sort -rn', alts: ['| sort -rn'] },
+          { q: 'Extract all IPs from a log (grep flags)', hint: '-oE with IP regex', context: "$ grep _____ '([0-9]{1,3}\\.){3}[0-9]{1,3}' access.log", answer: '-oE', alts: ['grep -oE'] },
+          { q: 'Strict bash script mode (all flags)', hint: 'set -euo pipefail', context: '#!/bin/bash\nset _______________', answer: '-euo pipefail', alts: ['set -euo pipefail'] },
+          { q: 'awk: count occurrences per field 1', hint: '{count[$1]++} END {for(k in count) print count[k], k}', context: "$ awk '___' log | sort -rn", answer: '{count[$1]++} END {for(k in count) print count[k], k}', alts: ['count[$1]++'] },
+          { q: 'Generate random password with openssl', hint: 'openssl rand -base64 24', context: '$ openssl rand _______ 24\nK8mX...', answer: '-base64 24', alts: ['-base64'] },
+          { q: 'Find files modified in last 24 hours', hint: 'find /etc -mtime -1', context: '$ find /etc _______ -type f', answer: '-mtime -1', alts: ['-mtime'] },
+          { q: 'Sort processes by CPU usage (ps flag)', hint: '--sort=-%cpu', context: '$ ps aux ___________ | head -10', answer: '--sort=-%cpu', alts: ['--sort'] },
+          { q: 'Batch rename: .txt to .md (loop)', hint: 'for f in *.txt; do mv "$f" "${f%.txt}.md"; done', context: '$ for f in *.txt; do mv "$f" "${f%.txt}.__"; done', answer: 'md', alts: ['.md'] },
+          { q: 'Check which process uses port 8080', hint: 'lsof -i :8080', context: '$ _____ -i :8080\nnginx 1234 root', answer: 'lsof', alts: ['lsof -i'] },
+          { q: 'Find world-writable files (perm)', hint: '-perm -002', context: '$ find / __________ -type f 2>/dev/null', answer: '-perm -002', alts: [] },
+          { q: 'Archive with timestamp in filename', hint: 'tar -czf backup-$(date +%Y%m%d).tar.gz', context: '$ tar -czf backup-_______________.tar.gz /data/', answer: '$(date +%Y%m%d)', alts: ['$(date)'] },
+          { q: 'Show users with real bash shells (grep)', hint: 'grep -v nologin /etc/passwd', context: '$ grep -vE "/nologin|/false" _______ | cut -d: -f1', answer: '/etc/passwd', alts: [] },
+          { q: 'Quick check open connections per IP', hint: 'ss -tn | awk | sort | uniq -c', context: '$ ss -tn | awk \'NR>1{print $5}\' | cut -d: -f1 | sort | uniq ___ | sort -rn', answer: '-c', alts: ['uniq -c'] },
+          { q: 'SELinux mode check command', hint: 'getenforce', context: '$ ___________\nEnforcing', answer: 'getenforce', alts: [] },
+          { q: 'Repeat last command with sudo', hint: 'sudo !!', context: '$ _______\n# runs previous command as root', answer: 'sudo !!', alts: [] },
         ]
       },
     ]
   },
+
 ];
 
-// Flatten all challenges
 const ALL_CHALLENGES = CHAPTERS.flatMap(ch => ch.challenges);
-
-// Build a lookup map
-const CHALLENGE_MAP = {};
+const CHALLENGE_MAP  = {};
 ALL_CHALLENGES.forEach(c => { CHALLENGE_MAP[c.id] = c; });

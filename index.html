@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linux Challenge Lab — Unlock Your Skills</title>
+  <title>Linux Challenge Lab — by xxn0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <!-- ══ MOBILE SIDEBAR OVERLAY ══ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <!-- ══ TOP NAV ══ -->
   <nav class="topnav">
-    <div class="nav-brand">
-      <span class="brand-skull">🐧</span>
-      <div>
-        <div class="brand-name">LINUX<span>LAB</span></div>
-        <div class="brand-tagline">Progressive Challenge System</div>
+    <div class="nav-left">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-brand">
+        <span class="brand-skull">🐧</span>
+        <div>
+          <div class="brand-name">LINUX<span>LAB</span></div>
+          <div class="brand-tagline">by <strong>xxn0</strong></div>
+        </div>
       </div>
     </div>
-    <div class="nav-center" id="pathTabs">
-      <!-- Learning path tabs injected by JS -->
-    </div>
+    <div class="nav-center" id="pathTabs"></div>
     <div class="nav-right">
       <div class="xp-wrap">
         <div class="xp-icon">⚡</div>
@@ -42,7 +48,7 @@
   <header class="hero" id="heroSection">
     <div class="hero-glow"></div>
     <div class="hero-content">
-      <div class="hero-badge">CHALLENGE LAB</div>
+      <div class="hero-badge">CHALLENGE LAB &nbsp;·&nbsp; by xxn0</div>
       <h1 class="hero-title">Master Linux<br/><span>Command by Command</span></h1>
       <p class="hero-sub">Complete challenges in order. Each command you master unlocks the next. Build real skills through progressive practice — no skipping.</p>
       <div class="hero-progress-wrap">
@@ -63,11 +69,8 @@
 
   <!-- ══ MAIN ══ -->
   <main class="main-layout">
-
     <!-- Left: Challenge Path -->
-    <div class="path-column" id="pathColumn">
-      <!-- Challenge cards injected by JS -->
-    </div>
+    <div class="path-column" id="pathColumn"></div>
 
     <!-- Right: Active Challenge Panel -->
     <aside class="challenge-panel" id="challengePanel">
@@ -76,11 +79,8 @@
         <div class="panel-empty-title">Select a Challenge</div>
         <div class="panel-empty-sub">Click any unlocked challenge card on the left to start practicing.</div>
       </div>
-      <div class="panel-active" id="panelActive" style="display:none">
-        <!-- Active challenge content injected by JS -->
-      </div>
+      <div class="panel-active" id="panelActive" style="display:none"></div>
     </aside>
-
   </main>
 
   <!-- ══ UNLOCK ANIMATION ══ -->
@@ -97,6 +97,9 @@
 
   <!-- ══ TOAST ══ -->
   <div class="toast" id="toast"></div>
+
+  <!-- ══ BACK TO CHALLENGES (mobile) ══ -->
+  <button class="back-to-list" id="backToList" style="display:none">← Challenges</button>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
